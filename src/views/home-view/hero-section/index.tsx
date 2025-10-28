@@ -1,7 +1,7 @@
 import React from "react";
 import LatestNews from "./latest-news";
 import { apiClient } from "@/lib/apiClient";
-import PinnedArticles from "./pineed-articles";
+import PinnedArticles from "./pinned-articles";
 import MostRead from "./most-read";
 import { Post } from "@/types";
 

@@ -33,9 +33,17 @@ function HomeView() {
       <MaxWidthWrapper>
         <PressRelease />
       </MaxWidthWrapper>
+
       <MaxWidthWrapper>
         <PricePrediction />
       </MaxWidthWrapper>
+
+      <div className="bg-[#14151e]">
+        <MaxWidthWrapper>
+          <UpcomingEvents />
+        </MaxWidthWrapper>
+
+      </div>
 
       <Image
         src="/assets/banner-2.png"
@@ -55,14 +63,9 @@ function HomeView() {
         <ExchangeNews />
       </MaxWidthWrapper>
 
-      <div className="bg-[#14151e]">
-        <MaxWidthWrapper>
-          <UpcomingEvents />
-        </MaxWidthWrapper>
-          
-      </div>
 
-       <MaxWidthWrapper>
+
+      <MaxWidthWrapper>
         <NewsCategory />
       </MaxWidthWrapper>
 
@@ -76,7 +79,7 @@ function HomeView() {
         <Newsletter />
       </MaxWidthWrapper>
 
-     
+
 
 
 

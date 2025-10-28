@@ -11,11 +11,11 @@ const Topbar = () => {
     <MaxWidthWrapper className="flex items-center justify-between gap-3 sm:gap-0">
       <Link href={"/"} className="order-1 sm:order-2">
         <Image
-          src={"/assets/logo.svg"}
+          src="/assets/TNC.svg"
           alt="Logo"
-          width={250}
-          height={42}
-          className="w-64 h-8"
+          width={1000}
+          height={1000}
+          className="w-full h-auto"
         />
       </Link>
 

@@ -6,7 +6,7 @@ import {
   CardHeader,
 } from "@/components/ui/card"; // Import shadcn Card components
 import { BiFilter } from "react-icons/bi";
-import { BookOpen } from "lucide-react";
+import { BookOpen, StickyNote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/apiClient";
 import { Post } from "@/types";
@@ -50,15 +50,9 @@ const EditorsChoice = async () => {
         <div className="flex gap-3 w-full sm:w-auto">
           <Button
             variant="outline"
-            className="px-4 py-[0.62rem] rounded-[0.5625rem] text-base"
+            className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm text-[#1C1B1F]"
           >
-            More Articles
-          </Button>
-          <Button
-            variant="default"
-            className="text-base px-5 py-3 rounded-[0.5625rem] font-normal flex items-center gap-2"
-          >
-            Customize News <BiFilter className="size-5" />
+            More Articles <StickyNote />
           </Button>
         </div>
       </div>
