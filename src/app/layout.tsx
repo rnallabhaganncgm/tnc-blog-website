@@ -24,23 +24,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geistSans.variable} `}>
       <body className={`font-sans antialiased`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
         <ClientOnly>
           <ReactQueryProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="light"
-              enableSystem
-              disableTransitionOnChange
-            >
-              <Header />
-              <main className="py-10">{children}</main>
-              <Footer />
-            </ThemeProvider>
+
+            <Header />
+            <main className="py-10">{children}</main>
+            <Footer />
+
           </ReactQueryProvider>
         </ClientOnly>
-      </body>
-    </html>
+      </ThemeProvider>
+    </body>
+    </html >
   );
 }
