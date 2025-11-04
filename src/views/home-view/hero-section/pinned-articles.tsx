@@ -37,7 +37,7 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
         </Link>
       </h1>
 
-      {/* 🖼️ Main pinned article (styled like your card) */}
+      
       <Link
         href={`/${mainPost.slug}`}
         className="block w-full max-w-full bg-white rounded-3xl overflow-hidden shadow-lg transition-transform hover:scale-[1.01] duration-200"
@@ -66,7 +66,7 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
               <span className="text-primary font-medium text-sm">
                 {mainPost.category_name}
               </span>
-              <p className="text-sm font-normal line-clamp-2 text-background">
+              <p className="text-sm font-normal line-clamp-2 text-white">
                 {mainPost.excerpt
                   ? mainPost.excerpt
                   : stripHtml(mainPost.post_content).slice(0, 120) + "..."}
@@ -87,7 +87,7 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
       </Link>
 
 
-      {/* 📰 Remaining articles (unchanged) */}
+      
       <div className="space-y-5 mt-5">
         {posts.slice(1, 4).map((a, i) => (
           <div key={a.ID}>
@@ -98,7 +98,7 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
               >
                 {a.post_title}
               </Link>
-              <p className="text-gray-600 text-sm line-clamp-2 mt-2">
+              <p className="text-secondary-text text-sm line-clamp-2 mt-2 ">
                 {a.excerpt
                   ? a.excerpt
                   : stripHtml(a.post_content).slice(0, 150) + "..."}
@@ -112,12 +112,12 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
                     })}{" "}
                     ago
                   </span>
-                  <span className="text-gray-400 text-[0.8125rem]">•</span>
+                  <span className="text-secondary-text text-[0.8125rem]">•</span>
                   <span className="text-primary text-[0.8125rem]">
                     {a.category_name}
                   </span>
                 </div>
-                <span className="text-gray-400 text-[0.8125rem]">
+                <span className="text-muted-foreground text-[0.8125rem]">
                   {new Date(a.post_date).toLocaleDateString()}
                 </span>
               </div>

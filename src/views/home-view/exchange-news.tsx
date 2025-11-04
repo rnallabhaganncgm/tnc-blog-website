@@ -5,9 +5,10 @@ import { BookOpen, StickyNote } from "lucide-react";
 import { apiClient } from "@/lib/apiClient";
 import { Post } from "@/types";
 import { humanizeDate, getReadTime } from "@/lib/utils";
+import SectionHeader from "@/components/section-header";
 
 export default async function ExchangeNews() {
-  // Fetch data from server
+
   const posts: Post[] = await apiClient("/api/posts/category/exchange-news?limit=5", {
     method: "GET",
     cache: "no-store",
@@ -28,18 +29,10 @@ export default async function ExchangeNews() {
     <div className="w-full mx-auto p-4 md:p-6">
       {/* Header */}
       <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
-        <div className="relative w-full xl:w-auto">
-          <h1 className="text-5xl text-[#0303031f] absolute bottom-3.5 font-black left-0">
-            Exchange
-          </h1>
-          <div className="flex flex-row items-center space-x-1">
-            <div className="w-2 h-5 bg-primary"></div>
-            <h1 className="text-3xl font-medium">Exchange News</h1>
-          </div>
-        </div>
+        <SectionHeader title="Exchange" subTitle="Exchange News" />
         <Button
           variant="outline"
-          className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm text-[#1C1B1F]"
+          className="flex items-center gap-2 rounded-md px-3 py-2 text-sm "
         >
           More Articles <StickyNote />
         </Button>
@@ -52,6 +45,11 @@ export default async function ExchangeNews() {
 
       {/* Grid layout */}
       <div className="xl:grid xl:grid-cols-10 gap-5">
+        
+        {/* Center featured */}
+        <div className="hidden xl:block xl:col-span-4">
+          <FeaturedCard post={featuredPost} />
+        </div>
         {/* Left side cards */}
         <div className="hidden xl:flex xl:flex-col xl:col-span-3 gap-5">
           {sidePosts.slice(0, 2).map((post) => (
@@ -59,10 +57,7 @@ export default async function ExchangeNews() {
           ))}
         </div>
 
-        {/* Center featured */}
-        <div className="hidden xl:block xl:col-span-4">
-          <FeaturedCard post={featuredPost} />
-        </div>
+
 
         {/* Right side cards */}
         <div className="hidden xl:flex xl:flex-col xl:col-span-3 gap-5">
@@ -99,10 +94,10 @@ function stripHtml(htmlString: string): string {
 
 function FeaturedCard({ post }: { post: Post }) {
   return (
-    <div className="border border-[#0000004d] overflow-hidden h-full p-4 flex flex-col justify-between space-y-10">
+    <div className="border border-border overflow-hidden h-full p-4 flex flex-col justify-between space-y-10">
       <Link
         href={post.slug}
-        className="relative block h-[20rem] bg-[#1c1b1f] overflow-hidden rounded-2xl flex-shrink-0"
+        className="relative block h-[20rem]  overflow-hidden rounded-2xl flex-shrink-0"
       >
         <Image
           src={post.thumbnail_url || "/placeholder.png"}
@@ -118,12 +113,12 @@ function FeaturedCard({ post }: { post: Post }) {
           <Link href={post.slug} className="hover:text-primary block">
             <h2 className="text-2xl font-medium line-clamp-2">{post.post_title}</h2>
           </Link>
-          <p className="text-[#000000A8] text-base line-clamp-3 mt-5">
+          <p className="text-secondary-text text-base line-clamp-3 mt-5">
             {post.excerpt || stripHtml(post.post_content).slice(0, 160) + "..."}
           </p>
         </div>
 
-        <div className="flex justify-between text-sm text-[#7f7f7f] pt-4">
+        <div className="flex justify-between text-sm pt-4 text-muted-foreground">
           <span>{humanizeDate(post.post_date)}</span>
           <div className="flex items-center gap-2 mt-2 sm:mt-0">
             <BookOpen className="w-4 h-4" />
@@ -140,7 +135,7 @@ function SideCard({ post }: { post: Post }) {
     <div className="rounded-lg overflow-hidden">
       <Link
         href={post.slug}
-        className="relative block h-[11.5rem] bg-[#1c1b1f] overflow-hidden rounded-2xl"
+        className="relative block h-[11.5rem] overflow-hidden rounded-2xl"
       >
         <Image
           src={post.thumbnail_url || "/placeholder.png"}
@@ -154,7 +149,7 @@ function SideCard({ post }: { post: Post }) {
         <Link href={post.slug} className="hover:text-primary block">
           <h2 className="text-xl font-medium mb-4 line-clamp-2">{post.post_title}</h2>
         </Link>
-        <div className="flex justify-between text-sm text-[#7f7f7f]">
+        <div className="flex justify-between text-sm text-muted-foreground">
           <span>{humanizeDate(post.post_date)}</span>
           <div className="flex items-center gap-2 mt-2 sm:mt-0">
             <BookOpen className="w-4 h-4" />

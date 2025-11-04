@@ -12,6 +12,7 @@ import { apiClient } from "@/lib/apiClient";
 import { Post } from "@/types";
 import { getReadTime, humanizeDate } from "@/lib/utils";
 import Link from "next/link";
+import SectionHeader from "@/components/section-header";
 
 const EditorsChoice = async () => {
   const posts: Post[] = await apiClient(
@@ -37,20 +38,12 @@ const EditorsChoice = async () => {
     <div className="mx-auto">
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-        <div className="relative w-full sm:w-auto">
-          <h1 className="text-5xl text-[#0303031f] absolute bottom-3.5 font-black left-0">
-            Editors
-          </h1>
-          <div className="flex flex-row items-center space-x-1">
-            <div className="w-2 h-5 bg-primary"></div>
-            <h1 className="text-3xl font-medium">Editors</h1>
-          </div>
-        </div>
+       <SectionHeader title="Editors" subTitle="Editors" />
 
         <div className="flex gap-3 w-full sm:w-auto">
           <Button
             variant="outline"
-            className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm text-[#1C1B1F]"
+            className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm "
           >
             More Articles <StickyNote />
           </Button>
@@ -62,7 +55,7 @@ const EditorsChoice = async () => {
         {posts.map((post, index) => (
           <Card
             key={index}
-            className="rounded-xl overflow-hidden p-0 border border-[#00000033] gap-0"
+            className="rounded-xl overflow-hidden p-0 border  gap-0"
           >
             <CardHeader className="p-[0.88rem] gap-0">
               <div className="relative h-48 w-full">
@@ -83,7 +76,7 @@ const EditorsChoice = async () => {
               </Link>
             </CardContent>
             <CardFooter className="px-4 pb-4  gap-0">
-              <div className="flex flex-wrap items-center justify-between w-full text-xs text-[#222222]/70">
+              <div className="flex flex-wrap items-center justify-between w-full text-xs text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <span>{humanizeDate(post.post_date)}</span>
                   <span className="mx-1">•</span>

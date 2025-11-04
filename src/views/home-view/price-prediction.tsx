@@ -5,9 +5,10 @@ import { apiClient } from "@/lib/apiClient";
 import { Post } from "@/types";
 import { humanizeDate, getReadTime } from "@/lib/utils";
 import Link from "next/link";
+import SectionHeader from "@/components/section-header";
 
 export default async function PricePrediction() {
-  // Fetch data from server
+ 
   const posts: Post[] = await apiClient("/api/posts/category/price-prediction?limit=5", {
     method: "GET",
     cache: "no-store",
@@ -30,18 +31,10 @@ export default async function PricePrediction() {
     <div className="w-full mx-auto p-4 md:p-6">
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
-        <div className="relative w-full">
-          <h1 className="text-5xl text-[#0303031f] absolute bottom-3.5 font-black left-0">
-            Prediction
-          </h1>
-          <div className="flex flex-row items-center space-x-1">
-            <div className="w-2 h-5 bg-primary"></div>
-            <h1 className="text-3xl font-medium">Price Prediction</h1>
-          </div>
-        </div>
+        <SectionHeader title="Prediction" subTitle="Price Prediction" />
         <Button
           variant="outline"
-          className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm text-[#1C1B1F]"
+          className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm "
         >
           More Articles <StickyNote />
         </Button>
@@ -101,7 +94,7 @@ function stripHtml(htmlString: string): string {
 
 function FeaturedCryptoCard({ post }: { post: Post }) {
   return (
-    <div className="border border-[#0000004d] overflow-hidden h-full p-4 flex flex-col justify-between space-y-10">
+    <div className="border border-border overflow-hidden h-full p-4 flex flex-col justify-between space-y-10">
       <Link href={post.slug} className="relative block h-[20rem] bg-[#1c1b1f] overflow-hidden rounded-2xl flex-shrink-0">
         <Image
           src={post.thumbnail_url || "/placeholder.png"}
@@ -117,7 +110,7 @@ function FeaturedCryptoCard({ post }: { post: Post }) {
           <Link href={post.slug} className="hover:text-primary block">
             <h2 className="text-2xl font-medium line-clamp-2">{post.post_title}</h2>
           </Link>
-          <p className="text-[#000000A8] text-base line-clamp-3 mt-5">
+          <p className="text-secondary-text text-base line-clamp-3 mt-5">
             {post.excerpt || stripHtml(post.post_content).slice(0, 160) + "..."}
           </p>
         </div>
@@ -151,7 +144,7 @@ function CryptoCard({ post }: { post: Post }) {
         <Link href={post.slug} className="hover:text-primary block">
           <h2 className="text-xl font-medium mb-4 line-clamp-2">{post.post_title}</h2>
         </Link>
-        <div className="flex justify-between text-sm text-[#7f7f7f]">
+        <div className="flex justify-between text-sm text-secondary-text">
           <span>{humanizeDate(post.post_date)}</span>
           <div className="flex items-center gap-2 mt-2 sm:mt-0">
             <BookOpen className="w-4 h-4" />

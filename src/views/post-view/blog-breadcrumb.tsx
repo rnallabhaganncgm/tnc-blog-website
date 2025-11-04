@@ -15,7 +15,7 @@ interface BlogBreadcrumbProsp {
 }
 const BlogBreadcrumb = ({ categoryName }: BlogBreadcrumbProsp) => {
   return (
-    <div className="w-full bg-white">
+    <div className="w-full">
       <Breadcrumb>
         <BreadcrumbList className="flex items-center gap-2 text-xs font-medium text-gray-600">
           <BreadcrumbItem>
@@ -38,7 +38,7 @@ const BlogBreadcrumb = ({ categoryName }: BlogBreadcrumbProsp) => {
             <BreadcrumbLink asChild>
               <Link
                 href="/"
-                className="transition-colors text-gray-600 hover:text-black"
+                className="transition-colors text-secondary-text hover:text-foreground"
               >
                 News
               </Link>
@@ -47,7 +47,7 @@ const BlogBreadcrumb = ({ categoryName }: BlogBreadcrumbProsp) => {
 
           <BreadcrumbSeparator className="text-gray-400" />
           <BreadcrumbItem>
-            <BreadcrumbPage className="text-black font-semibold">
+            <BreadcrumbPage className="text-foreground font-semibold">
               {categoryName}
             </BreadcrumbPage>
           </BreadcrumbItem>

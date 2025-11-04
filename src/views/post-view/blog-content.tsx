@@ -27,7 +27,7 @@ export const BlogContent = ({ content }: BlogContentProps) => {
       className="
         prose prose-lg max-w-none dark:prose-invert
         prose-headings:font-semibold prose-headings:text-foreground
-        prose-p:text-muted-foreground
+        prose-p:text-secondary-text
         prose-a:underline-offset-5 prose-a:text-inherit prose-a:decoration-primary prose-a:hover:text-primary
         prose-li:marker:text-primary
       "

@@ -27,7 +27,7 @@ const LatestNews = ({ posts }: LatestNewsProps) => {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-start justify-between mb-3">
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-secondary-text">
                           {new Date(post.post_date).toLocaleString("en-US", {
                             month: "short",
                             day: "numeric",
@@ -36,15 +36,15 @@ const LatestNews = ({ posts }: LatestNewsProps) => {
                           })}
                         </span>
                         <span
-                          className="ml-2 px-3 py-1 rounded-full text-xs font-medium"
-                          style={{ backgroundColor: "#bfe3f8" }}
+                          className="ml-2 px-3 py-1 rounded-full text-xs font-medium bg-chip-bg"
+                        
                         >
                           {post.category_name}
                         </span>
                       </div>
                       <Link
                         href={`/${post.slug}`}
-                        className="mt-4 text-base font-medium text-black leading-tight hover:text-primary hover:underline transition-colors"
+                        className="mt-4 text-base font-medium leading-tight hover:text-primary hover:underline transition-colors"
                       >
                         {post.post_title}
                       </Link>

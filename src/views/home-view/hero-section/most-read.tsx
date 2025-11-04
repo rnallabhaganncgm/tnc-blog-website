@@ -27,7 +27,7 @@ function timeAgoFromDate(postDateStr: string): string {
   return `${diffDays} days ago`;
 }
 
-// ✅ Updated with longer-range time filters
+
 const timesOptions = [
   "All",
   "2 days ago",
@@ -59,7 +59,7 @@ export default function MostRead() {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
-    setTime(timesOptions[0]); // Default: "All"
+    setTime(timesOptions[0]); 
   }, []);
 
   useEffect(() => {
@@ -110,7 +110,7 @@ export default function MostRead() {
   });
 
   return (
-    <div className="w-full lg:w-[21rem] mx-auto bg-foreground text-white p-6 rounded-3xl relative overflow-hidden">
+    <div className="w-full lg:w-[21rem] mx-auto bg-[#1C1C1E] text-white p-6 rounded-3xl relative overflow-hidden">
       <div className="absolute right-[-8.0625rem] top-[-5rem] w-[10.375rem] h-64 bg-[rgba(46,252,252,0.65)] blur-[62px] rounded-full" />
 
       <div className="relative mb-8 mt-4 z-10">

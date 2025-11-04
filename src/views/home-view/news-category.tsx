@@ -28,7 +28,7 @@ interface NewsCardProps {
 
 const NewsCard = ({ featured, related }: NewsCardProps) => {
   return (
-    <div className="relative h-full flex flex-col bg-white rounded-3xl p-6 shadow-sm border border-[#00000059]">
+    <div className="relative h-full flex flex-col rounded-3xl p-6 shadow-sm border border-border">
       <div className="absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-1/2 z-50 overflow-visible">
         <div className="h-[0.625rem] w-[6.25rem] flex items-center justify-center px-4 py-1 bg-primary"></div>
       </div>
@@ -48,11 +48,11 @@ const NewsCard = ({ featured, related }: NewsCardProps) => {
             </div>
           </Link>
           <Link href={featured.slug} className="hover:text-primary">
-            <h1 className="text-[#000000] text-xl font-bold leading-tight mb-2 hover:text-primary ">
+            <h1 className="text-foreground text-xl font-bold leading-tight mb-2 hover:text-primary ">
               {featured.title}
             </h1>
           </Link>
-          <div className="flex items-center justify-between text-[#7f7f7f]">
+          <div className="flex items-center justify-between text-muted-foreground">
             <div className="flex items-center">
               <span className="text-sm">{humanizeDate(featured.timeAgo)}</span>
             </div>
@@ -78,11 +78,11 @@ const NewsCard = ({ featured, related }: NewsCardProps) => {
               </Link>
               <div className="flex-1 flex flex-col justify-between">
                 <Link href={item.slug} className="hover:text-primary block">
-                  <h2 className="text-black/80 font-semibold text-sm leading-tight hover:text-primary line-clamp-3">
+                  <h2 className="text-secondary-text font-semibold text-sm leading-tight hover:text-primary line-clamp-3">
                     {item.title}
                   </h2>
                 </Link>
-                <div className="flex justify-between text-[#7f7f7f] text-xs items-end">
+                <div className="flex justify-between text-muted-foreground text-xs items-end">
                   <span>{humanizeDate(item.timeAgo)}</span>
                   <div className="flex items-center gap-1">
                     <BookOpen className="w-3 h-3" />
@@ -149,7 +149,7 @@ export default async function NewsCategory() {
         {newsCards.map((card) =>
           card.featured ? (
             <div key={card.slug} className="flex flex-col h-full">
-              <h2 className="text-3xl font-bold text-[#000] text-center mb-[1.44rem] ">
+              <h2 className="text-3xl font-normal text-foreground text-center mb-[1.44rem] ">
                 {card.title}
               </h2>
               <NewsCard featured={card.featured} related={card.related} />

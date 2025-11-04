@@ -6,13 +6,12 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-
 import "swiper/css";
-
 import "swiper/css/navigation";
 import Link from "next/link";
 import { getReadTime, humanizeDate } from "@/lib/utils";
 import { Post } from "@/types";
+import SectionHeader from "@/components/section-header";
 
 interface Props {
   posts: Post[];
@@ -23,19 +22,11 @@ export default function PressReleaseSwiper({ posts }: Props) {
     <div className="mx-auto px-4 py-6">
       {/* Header */}
       <div className="flex justify-between items-center mb-8">
-        <div className="relative">
-          <h1 className="text-5xl text-[#0303031f] absolute bottom-3.5 font-black left-0">
-            Release
-          </h1>
-          <div className="flex flex-row items-center space-x-1">
-            <div className="w-2 h-5 bg-primary"></div>
-            <h1 className="text-3xl font-medium">Press Release</h1>
-          </div>
-        </div>
+        <SectionHeader title="Releases" subTitle="Press Release" />
 
         <Button
           variant="outline"
-          className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm text-[#1C1B1F]"
+          className="flex items-center gap-2 px-3 py-2 text-sm"
         >
           More articles <StickyNote />
         </Button>
@@ -43,24 +34,24 @@ export default function PressReleaseSwiper({ posts }: Props) {
 
       {/* Swiper */}
       <div className="relative">
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 -ml-8 z-10 flex items-center justify-center p-3 rounded-full border border-black/25">
+        <div className="absolute left-0 top-1/2 -translate-y-1/2 -ml-8 z-10 flex items-center justify-center p-3 rounded-full border border-foreground">
           <Button
             id="prevBtn"
             size="icon"
-            className="bg-black rounded-full shadow-lg disabled:opacity-50"
+            className="bg-foreground rounded-full shadow-lg disabled:opacity-50"
           >
-            <ArrowLeft className="h-6 w-6 text-white" />
+            <ArrowLeft className="h-6 w-6 text-background" />
           </Button>
         </div>
 
         {/* Decorative Circle for Next */}
-        <div className="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 z-10 flex items-center justify-center p-3 rounded-full border border-black/25">
+        <div className="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 z-10 flex items-center justify-center p-3 rounded-full border border-foreground">
           <Button
             id="nextBtn"
             size="icon"
-            className="bg-black rounded-full shadow-lg disabled:opacity-50"
+            className="bg-foreground rounded-full shadow-lg disabled:opacity-50"
           >
-            <ArrowRight className="h-6 w-6 text-white" />
+            <ArrowRight className="h-6 w-6 text-background" />
           </Button>
         </div>
 
@@ -91,11 +82,11 @@ export default function PressReleaseSwiper({ posts }: Props) {
                   <div className="mt-3">
                     <Link
                       href={post.slug}
-                      className="font-semibold text-black text-lg leading-tight hover:text-primary line-clamp-2"
+                      className="font-semibold text-foreground text-lg leading-tight hover:text-primary line-clamp-2"
                     >
                       {post.post_title}
                     </Link>
-                    <div className="flex items-center text-sm text-[#717171] mt-2 gap-2">
+                    <div className="flex items-center text-sm text-muted-foreground mt-2 gap-2">
                       <span>{humanizeDate(post.post_date)}</span>
                       <span>•</span>
                       <span>{getReadTime(post.post_content)}</span>

@@ -1,41 +1,67 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { Button } from "../ui/button";
 import { Search } from "lucide-react";
 import SideMenu from "./side-menu";
 import Image from "next/image";
 import MaxWidthWrapper from "../max-width-wrapper";
 import Link from "next/link";
+import LanguageSelector from "./language-selector";
+import { ThemeToggler } from "./theme-toggler";
+import { Input } from "../ui/input";
+import clsx from "clsx";
+import { SearchBar } from "./search-bar";
 
 const Topbar = () => {
+  const [showSearch, setShowSearch] = useState(false);
+
   return (
-    <MaxWidthWrapper className="flex items-center justify-between gap-3 sm:gap-0">
-      <Link href={"/"} className="order-1 sm:order-2">
+    <MaxWidthWrapper className="relative flex items-center justify-center py-2">
+      {/* Left section */}
+      <div className="absolute left-0 flex items-center gap-2 lg:gap-3">
+        <SideMenu />
+      </div>
+
+      {/* Center logo */}
+      <Link href={"/"} className="flex justify-center items-center">
         <Image
           src="/assets/TNC.svg"
           alt="Logo"
           width={1000}
           height={1000}
-          className="w-full h-auto"
+          className="w-full h-auto transition-all duration-300"
         />
       </Link>
 
-      <div className="flex items-center gap-2 lg:gap-3 order-2 sm:order-1">
-        <Button
-          variant={"ghost"}
-          className="h-auto w-max px-0 py-0 has-[>svg]:px-0 hover:cursor-pointer hover:bg-transparent"
-        >
-          <Search className="size-6 lg:size-5" />
-        </Button>
-        <SideMenu />
-      </div>
+      {/* Right section */}
+      <div className="absolute right-0 flex items-center gap-2 lg:gap-2">
+        {/* Search Button / Bar */}
+        <div className="relative flex items-center">
+          {!showSearch ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setShowSearch(true)}
+              className="hover:bg-transparent"
+            >
+              <Search className="size-5" />
+            </Button>
+          ) : (
+            <div
+              className={clsx(
+                "flex items-center bg-card border border-border rounded-lg overflow-hidden transition-all duration-300 ease-in-out",
+                showSearch ? "w-48 sm:w-64 opacity-100" : "w-0 opacity-0"
+              )}
+            >
+              <SearchBar />
+            </div>
+          )}
+        </div>
 
-      <Button
-        size={"lg"}
-        variant={"outline"}
-        className="hidden sm:block order-3 hover:cursor-pointer"
-      >
-        Advertise
-      </Button>
+        <LanguageSelector />
+        <ThemeToggler />
+      </div>
     </MaxWidthWrapper>
   );
 };

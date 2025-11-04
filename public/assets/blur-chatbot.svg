@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="457" height="388" viewBox="0 0 457 388" fill="none">
+<g opacity="0.5">
+<g filter="url(#filter0_f_2806_2722)">
+<circle cx="255.758" cy="419.839" r="63.5252" transform="rotate(102.954 255.758 419.839)" fill="#58F5FF"/>
+</g>
+<g filter="url(#filter1_f_2806_2722)">
+<circle cx="224.055" cy="320.823" r="93.9265" transform="rotate(102.954 224.055 320.823)" fill="#2278E0"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_2806_2722" x="56.0934" y="220.174" width="399.329" height="399.329" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="68.0627" result="effect1_foregroundBlur_2806_2722"/>
+</filter>
+<filter id="filter1_f_2806_2722" x="-96.7672" y="0" width="641.646" height="641.646" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="113.438" result="effect1_foregroundBlur_2806_2722"/>
+</filter>
+</defs>
+</svg>

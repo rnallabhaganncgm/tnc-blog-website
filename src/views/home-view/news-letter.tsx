@@ -5,7 +5,7 @@ export default function Newsletter() {
     <div className="relative w-full border border-foreground/20 p-5 md:px-8 flex flex-col md:flex-row items-center justify-between overflow-hidden">
       <div className="space-y-2 mb-6 md:mb-0">
         <h2 className="text-4xl font-bold tracking-tight">Never Miss An Update.</h2>
-        <p className="text-gray-700 text-lg">
+        <p className="text-secondary-text text-lg">
           Be a part of our community by subscribing to our newsletter.
         </p>
       </div>
