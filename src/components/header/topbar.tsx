@@ -9,7 +9,6 @@ import MaxWidthWrapper from "../max-width-wrapper";
 import Link from "next/link";
 import LanguageSelector from "./language-selector";
 import { ThemeToggler } from "./theme-toggler";
-import { Input } from "../ui/input";
 import clsx from "clsx";
 import { SearchBar } from "./search-bar";
 

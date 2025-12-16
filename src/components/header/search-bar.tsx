@@ -1,7 +1,7 @@
 'use client'
 
 import { SearchIcon } from 'lucide-react'
-import { InputWithIcon } from '@/components/ui/input-with-iocn'
+import { InputWithIcon } from '@/components/ui/input-with-icon'
 
 export const SearchBar = () => {
   return (

@@ -5,7 +5,6 @@ import {
   CardFooter,
   CardHeader,
 } from "@/components/ui/card"; // Import shadcn Card components
-import { BiFilter } from "react-icons/bi";
 import { BookOpen, StickyNote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/apiClient";
