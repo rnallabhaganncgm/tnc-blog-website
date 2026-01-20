@@ -4,10 +4,17 @@ import React, {
   useEffect,
   useRef,
   ReactNode,
+  ReactElement,
   cloneElement,
   isValidElement,
+  useContext,
+  useState,
 } from "react";
 import { createPortal } from "react-dom";
+
+/* -------------------------------------------------------------------------- */
+/*                                    Types                                   */
+/* -------------------------------------------------------------------------- */
 
 type DialogProps = {
   children: ReactNode;
@@ -41,14 +48,23 @@ type CloseProps = {
   asChild?: boolean;
 };
 
-const DialogContext = React.createContext<{
+type DialogContextType = {
   open: boolean;
   setOpen: (v: boolean) => void;
-} | null>(null);
+};
+
+/* -------------------------------------------------------------------------- */
+/*                                  Context                                   */
+/* -------------------------------------------------------------------------- */
+
+const DialogContext = React.createContext<DialogContextType | null>(null);
+
+/* -------------------------------------------------------------------------- */
+/*                                   Dialog                                   */
+/* -------------------------------------------------------------------------- */
 
 export function Dialog({ children, open, onOpenChange }: DialogProps) {
-  // internal state if not provided
-  const [internalOpen, setInternalOpen] = React.useState<boolean>(!!open);
+  const [internalOpen, setInternalOpen] = useState<boolean>(!!open);
   const controlled = typeof open === "boolean";
 
   useEffect(() => {
@@ -57,196 +73,176 @@ export function Dialog({ children, open, onOpenChange }: DialogProps) {
 
   const setOpen = (v: boolean) => {
     if (!controlled) setInternalOpen(v);
-    if (onOpenChange) onOpenChange(v);
-    if (controlled && !onOpenChange) {
-      // controlled but no callback — still update internal for local behavior (best-effort)
-      setInternalOpen(v);
-    }
+    onOpenChange?.(v);
+    if (controlled && !onOpenChange) setInternalOpen(v);
   };
 
   return (
     <DialogContext.Provider value={{ open: internalOpen, setOpen }}>
-      <>{children}</>
+      {children}
     </DialogContext.Provider>
   );
 }
 
+/* -------------------------------------------------------------------------- */
+/*                               DialogTrigger                                */
+/* -------------------------------------------------------------------------- */
+
 export function DialogTrigger({ children, asChild = false }: TriggerProps) {
-  const ctx = React.useContext(DialogContext);
+  const ctx = useContext(DialogContext);
+
   if (!ctx) {
-    console.warn("DialogTrigger must be used inside a Dialog");
+    console.warn("DialogTrigger must be used inside Dialog");
     return null;
   }
+
   const { setOpen } = ctx;
 
-  // If child is passed asChild, clone and attach onClick
   if (asChild && isValidElement(children)) {
-    return cloneElement(children as any, {
-      onClick: (e: any) => {
-        const childOnClick = (children as any).props?.onClick;
-        childOnClick?.(e);
+    const child = children as ReactElement<{ onClick?: React.MouseEventHandler }>;
+
+    return cloneElement(child, {
+      onClick: (e) => {
+        child.props.onClick?.(e);
         setOpen(true);
       },
     });
   }
 
-  // default trigger: button
   return (
-    <button
-      type="button"
-      onClick={() => setOpen(true)}
-      className="inline-flex items-center justify-center"
-    >
+    <button type="button" onClick={() => setOpen(true)}>
       {children}
     </button>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/*                               DialogContent                                */
+/* -------------------------------------------------------------------------- */
 
 export function DialogContent({
   children,
   className = "",
   maxWidthClassName = "sm:max-w-3xl",
 }: ContentProps) {
-  const ctx = React.useContext(DialogContext);
-  if (!ctx) {
-    console.warn("DialogContent must be used inside a Dialog");
-    return null;
-  }
-  const { open, setOpen } = ctx;
+  const ctx = useContext(DialogContext);
 
   const elRef = useRef<HTMLDivElement | null>(null);
-  const lastActiveElementRef = useRef<HTMLElement | null>(null);
+  const lastActiveRef = useRef<HTMLElement | null>(null);
 
-  // On open: store focused element and focus the content
+  const open = ctx?.open ?? false;
+  const setOpen = ctx?.setOpen;
+
+  /* ------------------------ focus + scroll lock ------------------------ */
   useEffect(() => {
-    if (open) {
-      lastActiveElementRef.current = document.activeElement as HTMLElement | null;
-      // focus after portal mounted
-      setTimeout(() => {
-        elRef.current?.focus();
-      }, 0);
-
-      // prevent background scrolling
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    } else {
-      // restore focus
-      lastActiveElementRef.current?.focus?.();
+    if (!ctx || !open) {
+      lastActiveRef.current?.focus?.();
+      return;
     }
-  }, [open]);
 
-  // close on ESC key
+    lastActiveRef.current = document.activeElement as HTMLElement;
+    elRef.current?.focus();
+
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [ctx, open]);
+
+  /* ---------------------------- ESC close ----------------------------- */
   useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape" && open) {
-        setOpen(false);
-      }
-    }
+    if (!ctx || !open) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen?.(false);
+    };
+
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, setOpen]);
+  }, [ctx, open, setOpen]);
 
-  // overlay click (if clicking outside content) closes dialog
-  function onOverlayClick(e: React.MouseEvent) {
-    // if click happened directly on overlay (not inside content)
-    if (e.target === e.currentTarget) {
-      setOpen(false);
-    }
-  }
+  if (!ctx || !open) return null;
 
-  // If not open, render nothing
-  if (!open) return null;
+  const portalId = "dialog-portal-root";
+  let portalRoot = document.getElementById(portalId);
 
-  // Portal root - create container if not present
-  const portalRootId = "dialog-portal-root";
-  let portalRoot = document.getElementById(portalRootId);
   if (!portalRoot) {
     portalRoot = document.createElement("div");
-    portalRoot.id = portalRootId;
+    portalRoot.id = portalId;
     document.body.appendChild(portalRoot);
   }
 
-  const content = (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[2000] flex items-start md:items-center justify-center p-4 md:p-6"
-      aria-modal="true"
+      className="fixed inset-0 z-[2000] flex items-center justify-center p-4"
       role="dialog"
-      onMouseDown={onOverlayClick}
-      // overlay background
+      aria-modal="true"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) setOpen?.(false);
+      }}
     >
-      {/* overlay */}
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
 
-      {/* content container */}
       <div
         ref={elRef}
         tabIndex={-1}
         className={`relative z-10 w-full ${maxWidthClassName} ${className}`}
-        // stop propagation so overlay click can detect outside clicks
         onMouseDown={(e) => e.stopPropagation()}
       >
         {children}
       </div>
-    </div>
+    </div>,
+    portalRoot
   );
-
-  return createPortal(content, portalRoot);
 }
 
-/**
- * DialogHeader - simple wrapper for header area
- */
+/* -------------------------------------------------------------------------- */
+/*                            Header / Title / Close                           */
+/* -------------------------------------------------------------------------- */
+
 export function DialogHeader({ children, className = "" }: HeaderProps) {
   return <div className={`mb-4 ${className}`}>{children}</div>;
 }
 
-/**
- * DialogTitle - heading for the dialog
- */
 export function DialogTitle({ children, className = "" }: TitleProps) {
   return <h2 className={`text-lg font-semibold ${className}`}>{children}</h2>;
 }
 
-/**
- * DialogClose - close button; supports asChild to wrap existing element
- */
 export function DialogClose({ children, asChild = false }: CloseProps) {
-  const ctx = React.useContext(DialogContext);
+  const ctx = useContext(DialogContext);
+
   if (!ctx) {
-    console.warn("DialogClose must be used inside a Dialog");
+    console.warn("DialogClose must be used inside Dialog");
     return null;
   }
+
   const { setOpen } = ctx;
 
   if (asChild && isValidElement(children)) {
-    return cloneElement(children as any, {
-      onClick: (e: any) => {
-        const childOnClick = (children as any).props?.onClick;
-        childOnClick?.(e);
+    const child = children as ReactElement<{ onClick?: React.MouseEventHandler }>;
+
+    return cloneElement(child, {
+      onClick: (e) => {
+        child.props.onClick?.(e);
         setOpen(false);
       },
     });
   }
 
   return (
-    <button
-      type="button"
-      onClick={() => setOpen(false)}
-      aria-label="Close dialog"
-      className="inline-flex items-center justify-center p-1 rounded hover:bg-slate-100"
-    >
+    <button type="button" onClick={() => setOpen(false)} aria-label="Close dialog">
       {children}
     </button>
   );
 }
 
-/**
- * Default export - helpful if you prefer import Dialog from '@/components/ui/dialog'
- */
-export default {
+/* -------------------------------------------------------------------------- */
+/*                               Default Export                                */
+/* -------------------------------------------------------------------------- */
+
+const DialogComponents = {
   Dialog,
   DialogTrigger,
   DialogContent,
@@ -254,3 +250,6 @@ export default {
   DialogTitle,
   DialogClose,
 };
+
+export default DialogComponents;
+

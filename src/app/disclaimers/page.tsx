@@ -1,8 +1,5 @@
-import { Disclaimers } from '@/views/disclaimers';
-import React from 'react';
+import Disclaimers from "@/views/disclaimers";
 
-const DisclaimerPage = () => {
+export default function DisclaimerPage() {
   return <Disclaimers />;
-};
-
-export default DisclaimerPage;
+}

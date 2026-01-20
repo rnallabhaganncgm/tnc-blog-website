@@ -72,8 +72,8 @@ export const PodcastPlayerView = () => {
 
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  In this episode, we break down the SEC's historic approval of
-                  spot Bitcoin ETFs and analyze the implications for
+                  In this episode, we break down the SEC&apos;s historic approval
+                  of spot Bitcoin ETFs and analyze the implications for
                   institutional investors, retail traders, and the broader
                   crypto market. We examine the approval process, key players
                   involved, and what this milestone means for mainstream crypto
@@ -84,8 +84,8 @@ export const PodcastPlayerView = () => {
                   With over $4 billion in first-week trading volume, these ETFs
                   represent a watershed moment for cryptocurrency legitimacy. We
                   discuss the regulatory landscape, these ETFs compare to
-                  existing custody solutions, and how this compares to Bitcoin's
-                  evolution in traditional finance.
+                  existing custody solutions, and how this compares to
+                  Bitcoin&apos;s evolution in traditional finance.
                 </p>
 
                 <p>

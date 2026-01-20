@@ -1,6 +1,6 @@
 'use client'
 
-import { SendIcon, SparklesIcon, XIcon } from "lucide-react"
+import { SparklesIcon, XIcon } from "lucide-react"
 import React from "react"
 import { Button } from "@/components/ui/button"
 import { ChatInput } from "./chatbot-input"

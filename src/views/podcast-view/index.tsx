@@ -5,6 +5,7 @@ import { PodcastCarousel } from "./podcast-carousel";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PodcastSeriesCard } from "./podcast-series-card";
+import NeverMiss from "./never-miss"; // ✅ ADDED
 
 const FEATURED_PODCASTS = [
   {
@@ -155,110 +156,80 @@ export const podcastSeries = [
 
 export const PodcastView = () => {
   return (
-    <MaxWidthWrapper className="py-10">
-      <div className="mb-8">
-        <h1 className="text-foreground text-2xl font-medium mb-4">Podcast</h1>
-        <p className="w-full md:w-3/5 text-secondary-text text-base font-normal mb-8">
-          Expert analysis, breaking news, and deep dives into cryptocurrency,
-          blockchain technology, and the future of finance.
-        </p>
+    <>
+      <MaxWidthWrapper className="py-10">
+        {/* HEADER */}
+        <div className="mb-8">
+          <h1 className="text-foreground text-2xl font-medium mb-4">
+            Podcast
+          </h1>
 
-        <PodcastCarousel podcasts={FEATURED_PODCASTS} />
+          <p className="w-full md:w-3/5 text-secondary-text text-base mb-8">
+            Expert analysis, breaking news, and deep dives into cryptocurrency,
+            blockchain technology, and the future of finance.
+          </p>
 
-        <div className="mt-8 relative w-full">
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
-            <Search className="h-5 w-5" />
+          <PodcastCarousel podcasts={FEATURED_PODCASTS} />
+
+          {/* SEARCH */}
+          <div className="mt-8 relative w-full">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
+              <Search className="h-5 w-5" />
+            </div>
+
+            <Input
+              placeholder="Search podcasts..."
+              className="w-full pl-12 h-14 rounded-xl bg-card border-border shadow-sm text-base"
+            />
           </div>
-          <Input
-            placeholder="Search podcasts..."
-            className="w-full pl-12 h-14 rounded-xl bg-card border-border shadow-sm text-base focus-visible:ring-1 focus-visible:ring-primary"
-          />
+
+          {/* TABS */}
+          <Tabs defaultValue="all" className="w-full mt-8">
+            <TabsList className="w-full h-auto p-2 border bg-muted/50 rounded-2xl justify-start overflow-x-auto">
+              {[
+                "all",
+                "featured",
+                "news",
+                "defi",
+                "markets",
+                "interviews",
+                "policy",
+                "nfts",
+              ].map((tab) => (
+                <TabsTrigger
+                  key={tab}
+                  value={tab}
+                  className="rounded-xl px-6 py-1 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                >
+                  {tab.toUpperCase()}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </div>
 
-        {/* Category Tabs */}
-        <Tabs defaultValue="all" className="w-full mt-8 ">
-          <TabsList className="w-full h-auto p-2  border border-border-coin bg-muted/50 rounded-2xl justify-start overflow-x-auto">
-            {[
-              "all",
-              "featured",
-              "news",
-              "defi",
-              "markets",
-              "interviews",
-              "policy",
-              "nfts",
-            ].map((tab) => (
-              <TabsTrigger
-                key={tab}
-                value={tab}
-                className="
-          rounded-xl px-6 py-1
-          text-secondary-text
-          data-[state=active]:bg-primary
-          dark:data-[state=active]:bg-primary
-          data-[state=active]:text-primary-foreground
-        "
-              >
-                {tab.toUpperCase()}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </div>
+        {/* PODCAST CARDS */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {MOCK_PODCASTS.map((podcast) => (
+            <PodcastCard key={podcast.id} {...podcast} />
+          ))}
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        {MOCK_PODCASTS.map(
-          (podcast: {
-            id: string;
-            title: string;
-            description: string;
-            date: string;
-            duration: string;
-            imageUrl: string;
-            slug: string;
-            category: string;
-            episodeNumber: string;
-          }) => (
-            <PodcastCard
-              key={podcast.id}
-              title={podcast.title}
-              description={podcast.description}
-              date={podcast.date}
-              duration={podcast.duration}
-              imageUrl={podcast.imageUrl}
-              slug={podcast.slug}
-              category={podcast.category}
-              episodeNumber={podcast.episodeNumber}
-            />
-          )
-        )}
-      </div>
-      <div className="mt-8 w-full justify-between flex items-center">
-<h2 className="text-[2rem]">All Series</h2>
-<span className="text-sm text-secondary-text">6 shows</span>
-      </div>
+        {/* SERIES */}
+        <div className="mt-8 w-full flex justify-between items-center">
+          <h2 className="text-[2rem]">All Series</h2>
+          <span className="text-sm text-secondary-text">6 shows</span>
+        </div>
 
-      <div
-        className="
-          grid gap-8
-          grid-cols-1
-          sm:grid-cols-2
-          lg:grid-cols-3
-          mt-8
-        "
-      >
-        {podcastSeries.map((series) => (
-          <PodcastSeriesCard
-            key={series.slug}
-            title={series.title}
-            host={series.host}
-            episodesCount={series.episodesCount}
-            description={series.description}
-            imageUrl={series.imageUrl}
-            slug={series.slug}
-          />
-        ))}
-      </div>
-    </MaxWidthWrapper>
+        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-8">
+          {podcastSeries.map((series) => (
+            <PodcastSeriesCard key={series.slug} {...series} />
+          ))}
+        </div>
+      </MaxWidthWrapper>
+
+      {/* ✅ NEVER MISS — FULL WIDTH */}
+      <NeverMiss />
+    </>
   );
 };

@@ -1,54 +1,54 @@
 import MaxWidthWrapper from "@/components/max-width-wrapper";
-import React from "react";
 import { DisclaimerCard } from "./disclaimer-card";
 import { FileText } from "lucide-react";
 
-export const Disclaimers = () => {
+export default function Disclaimers() {
   return (
     <div className="mt-5 mb-10">
       <MaxWidthWrapper>
-        <h1 className="text-3xl font-semibold mb-6">Disclaimer</h1>
+        <h1 className="text-3xl font-semibold mb-6">
+          Disclaimer
+        </h1>
 
-        <p className="text-secondary-text text-base font-normal mb-8">
-          We’re committed to transparency — explore how our legal terms protect your
-          financial interests and data.
+        <p className="text-secondary-text mb-8">
+          We’re committed to transparency — explore how our legal
+          terms protect your interests and data.
         </p>
 
-        {/* ⭐ 2x2 Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
           <DisclaimerCard
-            icon={<FileText className="text-primary" size={48} />}
+            icon={<FileText size={48} className="text-primary" />}
             title="Terms and Conditions"
-            description="Legal terms governing platform usage and user responsibilities"
-            link="/terms"
+            description="Legal terms governing platform usage"
+            link="/disclaimers/terms"
             linkLabel="Read Terms"
           />
 
           <DisclaimerCard
-            icon={<FileText className="text-primary" size={48} />}
+            icon={<FileText size={48} className="text-primary" />}
             title="Privacy Policy"
-            description="How we collect, use, and protect your personal information"
-            link="/privacy"
+            description="How we collect and protect personal information"
+            link="/disclaimers/privacy"
             linkLabel="Read Privacy Policy"
           />
 
           <DisclaimerCard
-            icon={<FileText className="text-primary" size={48} />}
+            icon={<FileText size={48} className="text-primary" />}
             title="Cookie Policy"
-            description="Details on our use of cookies and your choices regarding them"
-            link="/cookies"
+            description="Details on our use of cookies"
+            link="/disclaimers/cookies"
             linkLabel="Read Cookie Policy"
           />
 
           <DisclaimerCard
-            icon={<FileText className="text-primary" size={48} />}
+            icon={<FileText size={48} className="text-primary" />}
             title="Risk Disclosure"
-            description="Important information about the risks associated with our services"
-            link="/risk-disclosure"
+            description="Important information about investment risks"
+            link="/disclaimers/risk-disclosure"
             linkLabel="Read Risk Disclosure"
           />
         </div>
       </MaxWidthWrapper>
     </div>
   );
-};
+}

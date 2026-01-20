@@ -23,10 +23,10 @@ type ApplyFormProps = {
 };
 
 const formSchema = z.object({
-  fullname: z.string().min(2),
-  email: z.string().email(),
-  ctc: z.string().min(1),
-  notice: z.string().min(1),
+  fullname: z.string().min(2, "Full name is required"),
+  email: z.string().email("Invalid email address"),
+  ctc: z.string().min(1, "CTC is required"),
+  notice: z.string().min(1, "Notice period is required"),
   linkedin: z.string().optional(),
   telegram: z.string().optional(),
   resume: z.any(),
@@ -61,12 +61,14 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
   return (
     <div className="bg-white w-full max-w-xl mx-auto p-6">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {/* Header */}
         <div className="relative">
           <h2 className="text-lg font-medium">
             Apply for {roleTitle ?? "this role"}
           </h2>
 
-          <div className="mt-2 h-1 w-70 bg-[#06a89a]" />
+          <div className="mt-2 h-1 w-20 bg-[#06a89a]" />
+
           <DialogClose asChild>
             <button
               type="button"
@@ -77,31 +79,41 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
             </button>
           </DialogClose>
         </div>
+
+        {/* Fullname */}
         <div>
           <Label className="text-sm">Fullname*</Label>
           <Input
-            placeholder="e.g., Meenalakshmi G"
             className="mt-2 h-11"
             {...register("fullname")}
           />
+          {errors.fullname && (
+            <p className="mt-1 text-xs text-red-500">
+              {errors.fullname.message}
+            </p>
+          )}
         </div>
+
+        {/* Email */}
         <div>
           <Label className="text-sm">Email*</Label>
           <Input
             type="email"
-            placeholder="e.g., meenalakshmi@email.com"
             className="mt-2 h-11"
             {...register("email")}
           />
+          {errors.email && (
+            <p className="mt-1 text-xs text-red-500">
+              {errors.email.message}
+            </p>
+          )}
         </div>
+
+        {/* CTC */}
         <div>
           <Label className="text-sm">Annual CTC (Current)*</Label>
-          <Select
-            onValueChange={(v) =>
-              setValue("ctc", v, { shouldValidate: true })
-            }
-          >
-            <SelectTrigger className="mt-2 h-11 w-full">
+          <Select onValueChange={(v) => setValue("ctc", v, { shouldValidate: true })}>
+            <SelectTrigger className="mt-2 h-11">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -111,15 +123,18 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               <SelectItem value="10+ LPA">10+ LPA</SelectItem>
             </SelectContent>
           </Select>
+          {errors.ctc && (
+            <p className="mt-1 text-xs text-red-500">
+              {errors.ctc.message}
+            </p>
+          )}
         </div>
+
+        {/* Notice */}
         <div>
           <Label className="text-sm">Notice Period (in days)</Label>
-          <Select
-            onValueChange={(v) =>
-              setValue("notice", v, { shouldValidate: true })
-            }
-          >
-            <SelectTrigger className="mt-2 h-11 w-full">
+          <Select onValueChange={(v) => setValue("notice", v, { shouldValidate: true })}>
+            <SelectTrigger className="mt-2 h-11">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -129,23 +144,14 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               <SelectItem value="60">60 days</SelectItem>
             </SelectContent>
           </Select>
+          {errors.notice && (
+            <p className="mt-1 text-xs text-red-500">
+              {errors.notice.message}
+            </p>
+          )}
         </div>
-        <div>
-          <Label className="text-sm">LinkedIn ID</Label>
-          <Input
-            placeholder="@meenalax"
-            className="mt-2 h-11"
-            {...register("linkedin")}
-          />
-        </div>
-        <div>
-          <Label className="text-sm">Telegram ID</Label>
-          <Input
-            placeholder="t.me/username"
-            className="mt-2 h-11"
-            {...register("telegram")}
-          />
-        </div>
+
+        {/* Resume */}
         <div>
           <Label className="text-sm">Upload Resume*</Label>
 
@@ -157,50 +163,25 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               onChange={handleFile}
             />
 
-            <div className="flex flex-col items-center gap-2">
-              <svg
-                width="40"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                className="opacity-60"
-              >
-                <path
-                  d="M12 3v10"
-                  stroke="#06a89a"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M7 10l5-5 5 5"
-                  stroke="#06a89a"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
-                  stroke="#06a89a"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                />
-              </svg>
+            <p className="text-sm text-slate-600">
+              Drag & drop or click to upload
+            </p>
 
-              <p className="text-sm text-slate-600">
-                Drag & drop or click to upload
-              </p>
-              <p className="text-xs text-slate-400">
-                PDF / DOCX / JPG / PNG (Max 5MB)
-              </p>
-
-              {fileName && (
-                <p className="mt-2 text-sm text-slate-700">{fileName}</p>
-              )}
-            </div>
+            {fileName && (
+              <p className="mt-2 text-sm text-slate-700">{fileName}</p>
+            )}
           </label>
+
+          {errors.resume && (
+            <p className="mt-1 text-xs text-red-500">
+              Resume is required
+            </p>
+          )}
         </div>
+
         <Button
           type="submit"
-          className="w-full bg-black text-white py-6 text-md rounded-none"
+          className="w-full bg-black text-white py-6 rounded-none"
         >
           Submit Application
         </Button>

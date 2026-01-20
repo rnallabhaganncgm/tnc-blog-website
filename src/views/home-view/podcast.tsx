@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import React, { useState } from "react";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -11,19 +10,13 @@ import { ListMusic } from "lucide-react";
 import { FaVolumeUp, FaVolumeMute } from "react-icons/fa";
 import { Progress } from "@/components/ui/progress";
 
-// ✅ FIX: dynamic import WITHOUT forcing type
-const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
-
 const clamp = (v: number) => Math.min(100, Math.max(0, v));
 
 const Podcast = () => {
-  // ✅ FIX: safe ref typing
-  const playerRef = useRef<any>(null);
-
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const [duration] = useState(0); // dummy
   const [playbackRate, setPlaybackRate] = useState(1);
   const [hoverProgress, setHoverProgress] = useState<number | null>(null);
 
@@ -39,13 +32,9 @@ const Podcast = () => {
   };
 
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!playerRef.current) return;
-
     const rect = e.currentTarget.getBoundingClientRect();
     const percent = clamp(((e.clientX - rect.left) / rect.width) * 100);
-
     setProgress(percent);
-    playerRef.current.seekTo(percent / 100, "fraction");
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -64,7 +53,7 @@ const Podcast = () => {
               Podcast
             </h1>
             <div className="flex flex-row items-center space-x-1">
-              <div className="w-2 h-5 bg-primary"></div>
+              <div className="w-2 h-5 bg-primary" />
               <h1 className="text-3xl font-medium">Podcast</h1>
             </div>
           </div>
@@ -113,16 +102,7 @@ const Podcast = () => {
             </p>
           </div>
 
-          {/* Hidden Player */}
-          <ReactPlayer
-            ref={playerRef}
-            playing={playing}
-            muted={muted}
-            playbackRate={playbackRate}
-            width="0"
-            height="0"
-          />
-
+          {/* Controls (Dummy) */}
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <Button
               variant="secondary"
@@ -143,24 +123,6 @@ const Podcast = () => {
                   value={progress}
                   className="h-1 bg-gray-300 [&>div]:bg-[#007fc1]"
                 />
-
-                <div
-                  className="absolute top-1/2 h-2.5 w-2.5 rounded-full bg-[#007fc1]"
-                  style={{
-                    left: `${progress}%`,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                />
-
-                {hoverProgress !== null && (
-                  <div
-                    className="absolute top-1/2 h-3 w-3 rounded-full bg-white border-2 border-[#007fc1]"
-                    style={{
-                      left: `${hoverProgress}%`,
-                      transform: "translate(-50%, -50%)",
-                    }}
-                  />
-                )}
 
                 {hoverProgress !== null && (
                   <div
@@ -208,12 +170,12 @@ const Podcast = () => {
             >
               <CardContent className="flex items-center gap-4 p-0 w-full">
                 <div className="relative w-[113px] aspect-square">
-                <Image
+                  <Image
                     src={`/assets/podcast-player-${id}.png`}
                     alt="Podcast thumbnail"
                     fill
                     className="object-cover rounded-lg"
-                />
+                  />
                 </div>
                 <div className="flex flex-col gap-2">
                   <h3 className="text-base sm:text-lg">

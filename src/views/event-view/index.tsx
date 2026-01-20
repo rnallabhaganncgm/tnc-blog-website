@@ -173,6 +173,62 @@ export const EventView = () => {
 
             </MaxWidthWrapper>
             <Separator className="w-full bg-[#EDEDED]" />
+
+            <MaxWidthWrapper className="my-16">
+            {/* LOCATION */}
+            <div className="mb-10">
+                <h2 className="uppercase text-xs text-primary tracking-[0.12rem]">
+                Location
+                </h2>
+                <h3 className="text-4xl font-medium mt-2">Venue</h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* LEFT – MAP PLACEHOLDER */}
+                <div className="rounded-2xl border border-[#E5F4FF] bg-[#EEF9F9] h-[320px] flex items-center justify-center">
+                <CiLocationOn size={48} className="text-primary" />
+                </div>
+
+                {/* RIGHT – VENUE DETAILS */}
+                <div className="rounded-2xl border border-[#E5F4FF] p-6">
+                <div className="flex items-start gap-3">
+                    <CiLocationOn size={20} className="text-primary mt-1" />
+                    <div>
+                    <h4 className="text-lg font-medium">
+                        Dubai World Trade Centre
+                    </h4>
+                    <p className="text-sm text-secondary-text mt-1">
+                        Sheikh Zayed Road, Dubai, UAE
+                    </p>
+                    </div>
+                </div>
+
+                <Separator className="my-6" />
+
+                <div>
+                    <h5 className="text-sm font-medium mb-2">Getting there</h5>
+                    <p className="text-sm text-secondary-text leading-relaxed">
+                    Located in the heart of Dubai with easy access to metro and major highways.
+                    </p>
+
+                    <p className="text-sm text-secondary-text mt-4">
+                    Nearby hotels: Sheraton Grand, Conrad Dubai, Novotel WTC
+                    </p>
+                </div>
+
+                <Button
+                    variant="outline"
+                    className="mt-8 w-full rounded-full flex items-center gap-2"
+                >
+                    <CiLocationOn size={16} />
+                    Get Directions
+                </Button>
+                </div>
+            </div>
+            </MaxWidthWrapper>
+
+            <Separator className="w-full bg-[#EDEDED]" />
+
             <MaxWidthWrapper className="my-10" >
                 <RelatedEventsGrid
                     events={[

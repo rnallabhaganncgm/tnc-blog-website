@@ -57,7 +57,7 @@ export default function Subscriber() {
       {/* Blurred Background */}
       <div
         className={styles.blurredBackground}
-        style={{ top: "50%", right: "-15%", transform: "translateY(-50%)" }}
+        style={{ top: "50%", right: "-10%", transform: "translateY(-50%)" }}
       />
     </div>
   );

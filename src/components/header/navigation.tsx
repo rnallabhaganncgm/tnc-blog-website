@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useMemo } from "react";
 import {
   NavigationMenu,
@@ -13,7 +14,8 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import API from "@/lib/axiosClient";
 
-// Type the API response
+// ================= TYPES =================
+
 interface Category {
   term_id: number;
   name: string;
@@ -28,6 +30,8 @@ interface MenuItem {
   static?: boolean;
 }
 
+// ================= COMPONENT =================
+
 const Navigation: React.FC = () => {
   const { data: categories = [] } = useQuery<Category[]>({
     queryKey: ["categories"],
@@ -37,27 +41,30 @@ const Navigation: React.FC = () => {
     },
   });
 
-  const usedCategoryNames = new Set<string>();
-
-  const findCategories = (names: string[]): Category[] => {
-    const matched = categories.filter(
-      (cat) =>
-        names.some(
-          (n) =>
-            n.toLowerCase().trim() === cat.name.toLowerCase().trim() &&
-            !usedCategoryNames.has(cat.name.toLowerCase().trim())
-        )
-    );
-
-    matched.forEach((cat) =>
-      usedCategoryNames.add(cat.name.toLowerCase().trim())
-    );
-
-    return matched;
-  };
-  
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+  // ✅ useMemo owns the Set (no hook warnings)
   const menuItems: MenuItem[] = useMemo(() => {
+    const usedCategoryNames = new Set<string>();
+
+    const findCategories = (names: string[]): Category[] => {
+      const matched = categories.filter(
+        (cat) =>
+          names.some(
+            (n) =>
+              n.toLowerCase().trim() ===
+                cat.name.toLowerCase().trim() &&
+              !usedCategoryNames.has(
+                cat.name.toLowerCase().trim()
+              )
+          )
+      );
+
+      matched.forEach((cat) =>
+        usedCategoryNames.add(cat.name.toLowerCase().trim())
+      );
+
+      return matched;
+    };
+
     return [
       {
         title: "News",
@@ -93,7 +100,7 @@ const Navigation: React.FC = () => {
         static: true,
       },
     ];
-  }, [categories]); // findCategories is fine to exclude as it's stable in scope
+  }, [categories]);
 
   return (
     <div className="flex-1 hidden lg:flex justify-center">
@@ -106,6 +113,7 @@ const Navigation: React.FC = () => {
                   <NavigationMenuTrigger className="hover:cursor-pointer">
                     {item.title}
                   </NavigationMenuTrigger>
+
                   <NavigationMenuContent className="bg-white shadow-lg z-10 relative">
                     <ul className="grid w-52 gap-1">
                       {item.dropdown.map((cat, i) => (
@@ -132,7 +140,9 @@ const Navigation: React.FC = () => {
                   asChild
                   className={navigationMenuTriggerStyle()}
                 >
-                  <Link href={item.href || "#"}>{item.title}</Link>
+                  <Link href={item.href || "#"}>
+                    {item.title}
+                  </Link>
                 </NavigationMenuLink>
               )}
             </NavigationMenuItem>

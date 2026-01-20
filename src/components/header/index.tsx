@@ -2,8 +2,8 @@ import React from "react";
 import PriceMarquee from "./price-marquee";
 import Topbar from "./topbar";
 import Navigation from "./navigation";
-import LanguageSelector from "./language-selector";
 import MaxWidthWrapper from "../max-width-wrapper";
+import { Button } from "../ui/button";
 
 const Header = () => {
   return (
@@ -12,7 +12,13 @@ const Header = () => {
       <div className="hidden lg:block border-b py-3">
         <MaxWidthWrapper className="flex items-center justify-between ">
           <Navigation />
-          <LanguageSelector />
+          <Button
+                  variant="outline"
+                  size={"lg"}
+                  >
+                    Advertise
+                    
+                  </Button>
         </MaxWidthWrapper>
       </div>
       <PriceMarquee />

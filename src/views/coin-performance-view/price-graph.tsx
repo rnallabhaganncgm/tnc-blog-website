@@ -13,7 +13,6 @@ import {
     ResponsiveContainer,
 } from "recharts";
 import { FaChartLine, FaChartBar } from "react-icons/fa";
-import { TbChartCandle } from "react-icons/tb";
 
 const data = [
     { time: "0:00", value: 105000, volume: 2400 },
