@@ -16,17 +16,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { DialogClose } from "@/components/ui/dialog";
-import { X } from "lucide-react";
+import { X, Upload } from "lucide-react";
 
 type ApplyFormProps = {
   roleTitle?: string;
 };
 
 const formSchema = z.object({
-  fullname: z.string().min(2, "Full name is required"),
-  email: z.string().email("Invalid email address"),
-  ctc: z.string().min(1, "CTC is required"),
-  notice: z.string().min(1, "Notice period is required"),
+  fullname: z.string().min(2),
+  email: z.string().email(),
+  ctc: z.string().min(1),
+  notice: z.string().min(1),
   linkedin: z.string().optional(),
   telegram: z.string().optional(),
   resume: z.any(),
@@ -47,7 +47,7 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
   const [fileName, setFileName] = useState<string | null>(null);
 
   function onSubmit(data: FormData) {
-    console.log("FORM DATA:", data);
+    console.log(data);
   }
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
@@ -67,7 +67,7 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
             Apply for {roleTitle ?? "this role"}
           </h2>
 
-          <div className="mt-2 h-1 w-20 bg-[#06a89a]" />
+          <div className="mt-2 h-[3px] w-24 bg-[#06a89a]" />
 
           <DialogClose asChild>
             <button
@@ -75,7 +75,7 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               className="absolute top-0 right-0 text-slate-400 hover:text-slate-700"
               aria-label="Close"
             >
-              <X size={30} />
+              <X size={28} />
             </button>
           </DialogClose>
         </div>
@@ -84,14 +84,10 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
         <div>
           <Label className="text-sm">Fullname*</Label>
           <Input
-            className="mt-2 h-11"
+            placeholder="e.g., Meenalakshmi G"
+            className="mt-2 h-11 rounded-md"
             {...register("fullname")}
           />
-          {errors.fullname && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.fullname.message}
-            </p>
-          )}
         </div>
 
         {/* Email */}
@@ -99,21 +95,17 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
           <Label className="text-sm">Email*</Label>
           <Input
             type="email"
-            className="mt-2 h-11"
+            placeholder="e.g., meenalakshmi@email.com"
+            className="mt-2 h-11 rounded-md"
             {...register("email")}
           />
-          {errors.email && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.email.message}
-            </p>
-          )}
         </div>
 
         {/* CTC */}
         <div>
           <Label className="text-sm">Annual CTC (Current)*</Label>
           <Select onValueChange={(v) => setValue("ctc", v, { shouldValidate: true })}>
-            <SelectTrigger className="mt-2 h-11">
+            <SelectTrigger className="mt-2 h-11 rounded-md">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -123,18 +115,13 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               <SelectItem value="10+ LPA">10+ LPA</SelectItem>
             </SelectContent>
           </Select>
-          {errors.ctc && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.ctc.message}
-            </p>
-          )}
         </div>
 
         {/* Notice */}
         <div>
           <Label className="text-sm">Notice Period (in days)</Label>
           <Select onValueChange={(v) => setValue("notice", v, { shouldValidate: true })}>
-            <SelectTrigger className="mt-2 h-11">
+            <SelectTrigger className="mt-2 h-11 rounded-md">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -144,18 +131,33 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               <SelectItem value="60">60 days</SelectItem>
             </SelectContent>
           </Select>
-          {errors.notice && (
-            <p className="mt-1 text-xs text-red-500">
-              {errors.notice.message}
-            </p>
-          )}
+        </div>
+
+        {/* LinkedIn */}
+        <div>
+          <Label className="text-sm">LinkedIn ID</Label>
+          <Input
+            placeholder="@meenalax"
+            className="mt-2 h-11 rounded-md"
+            {...register("linkedin")}
+          />
+        </div>
+
+        {/* Telegram */}
+        <div>
+          <Label className="text-sm">Telegram ID</Label>
+          <Input
+            placeholder="www.linkedin.com/in/meenal8/"
+            className="mt-2 h-11 rounded-md"
+            {...register("telegram")}
+          />
         </div>
 
         {/* Resume */}
         <div>
           <Label className="text-sm">Upload Resume*</Label>
 
-          <label className="mt-2 block cursor-pointer rounded-md border bg-[#e9fffb] p-6 text-center">
+          <label className="mt-2 flex flex-col items-center justify-center gap-2 cursor-pointer rounded-md border border-[#cdeeee] bg-[#e9fffb] p-6 text-center">
             <input
               type="file"
               className="hidden"
@@ -163,25 +165,25 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
               onChange={handleFile}
             />
 
+            <Upload className="h-10 w-10 text-[#8ccfc8]" />
+
             <p className="text-sm text-slate-600">
               Drag & drop or click to upload
+            </p>
+            <p className="text-xs text-slate-400">
+              (PDF/DOCX/TXT, Max 5MB)
             </p>
 
             {fileName && (
               <p className="mt-2 text-sm text-slate-700">{fileName}</p>
             )}
           </label>
-
-          {errors.resume && (
-            <p className="mt-1 text-xs text-red-500">
-              Resume is required
-            </p>
-          )}
         </div>
 
+        {/* Submit */}
         <Button
           type="submit"
-          className="w-full bg-black text-white py-6 rounded-none"
+          className="w-full h-14 bg-black text-white rounded-none text-base font-medium"
         >
           Submit Application
         </Button>
@@ -189,3 +191,4 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
     </div>
   );
 }
+  

@@ -113,7 +113,7 @@ export default function CareersListPage(): JSX.Element {
 
           {/* Search */}
           <div className="relative w-full md:w-64 mt-10 md:mt-0">
-            <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <FiSearch className="absolute left-3 top-3 text-slate-400" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -124,7 +124,7 @@ export default function CareersListPage(): JSX.Element {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 h-220">
           {filtered.map((role) => (
             <article
               key={role.id}

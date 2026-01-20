@@ -104,7 +104,7 @@ export const podcastSeries = [
     episodesCount: 342,
     description:
       "Your daily dose of crypto news, market analysis, and blockchain insights.",
-    imageUrl: "/images/podcast-1.jpg",
+    imageUrl: "/assets/pod-1.png",
     slug: "the-breakdown",
   },
   {
@@ -113,7 +113,7 @@ export const podcastSeries = [
     episodesCount: 198,
     description:
       "Deep dives into Layer 1s, DeFi protocols, and the future of Web3.",
-    imageUrl: "/images/podcast-2.jpg",
+    imageUrl: "/assets/pod-2.png",
     slug: "chain-reaction",
   },
   {
@@ -122,7 +122,7 @@ export const podcastSeries = [
     episodesCount: 126,
     description:
       "Conversations with founders, builders, and investors in crypto.",
-    imageUrl: "/images/podcast-3.jpg",
+    imageUrl: "/assets/pod-3.png",
     slug: "blocktalk",
   },
   {
@@ -131,7 +131,7 @@ export const podcastSeries = [
     episodesCount: 88,
     description:
       "Weekly roundup of everything that matters in crypto and blockchain.",
-    imageUrl: "/images/podcast-4.jpg",
+    imageUrl: "/assets/pod-4.png",
     slug: "web3-weekly",
   },
   {
@@ -140,7 +140,7 @@ export const podcastSeries = [
     episodesCount: 154,
     description:
       "Breaking down DeFi protocols, yield strategies, and risks.",
-    imageUrl: "/images/podcast-5.jpg",
+    imageUrl: "/assets/pod-5.png",
     slug: "defi-decoded",
   },
   {
@@ -149,7 +149,7 @@ export const podcastSeries = [
     episodesCount: 210,
     description:
       "Macro trends, on-chain data, and market psychology explained.",
-    imageUrl: "/images/podcast-6.jpg",
+    imageUrl: "/assets/pod-6.png",
     slug: "crypto-signals",
   },
 ];
