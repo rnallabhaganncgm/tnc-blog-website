@@ -1,4 +1,3 @@
-// app/components/PressReleaseServer.tsx
 import { apiClient } from "@/lib/apiClient";
 import { Post } from "@/types";
 import PressReleaseSwiper from "./press-release-swiper";

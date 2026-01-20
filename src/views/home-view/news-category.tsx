@@ -28,16 +28,15 @@ interface NewsCardProps {
 
 const NewsCard = ({ featured, related }: NewsCardProps) => {
   return (
-    <div className="relative h-full flex flex-col rounded-3xl p-6 shadow-sm border border-border">
-      <div className="absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-1/2 z-50 overflow-visible">
-        <div className="h-[0.625rem] w-[6.25rem] flex items-center justify-center px-4 py-1 bg-primary"></div>
+    <div className="relative h-full flex flex-col rounded-3xl p-6 shadow-sm border border-border bg-background">
+      <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 z-50">
+        <div className="h-[10px] w-[100px] bg-primary rounded-full" />
       </div>
 
-      <div className="flex flex-col justify-between flex-1">
-        {/* Featured Article */}
+      <div className="flex flex-col flex-1">
         <div className="mb-6">
           <Link href={featured.slug}>
-            <div className="rounded-2xl overflow-hidden mb-4 cursor-pointer">
+            <div className="rounded-2xl overflow-hidden mb-4">
               <Image
                 src={featured.image}
                 alt={featured.title}
@@ -47,47 +46,51 @@ const NewsCard = ({ featured, related }: NewsCardProps) => {
               />
             </div>
           </Link>
-          <Link href={featured.slug} className="hover:text-primary">
-            <h1 className="text-foreground text-xl font-bold leading-tight mb-2 hover:text-primary ">
+
+          <Link href={featured.slug}>
+            <h1 className="text-foreground text-lg md:text-xl font-bold leading-tight mb-2 hover:text-primary">
               {featured.title}
             </h1>
           </Link>
-          <div className="flex items-center justify-between text-muted-foreground">
-            <div className="flex items-center">
-              <span className="text-sm">{humanizeDate(featured.timeAgo)}</span>
-            </div>
-            <div className="flex items-center gap-1">
+
+          <div className="flex justify-between text-muted-foreground text-sm">
+            <span>{humanizeDate(featured.timeAgo)}</span>
+            <span className="flex items-center gap-1">
               <BookOpen className="w-4 h-4" />
-              <span className="text-sm">{getReadTime(featured.readTime)}</span>
-            </div>
+              {getReadTime(featured.readTime)}
+            </span>
           </div>
         </div>
 
-        {/* Related News */}
-        <div className="space-y-6">
+        <div className="space-y-5">
           {related.map((item) => (
             <div key={item.id} className="flex gap-4">
-              <Link href={item.slug} className="w-40 h-24 flex-shrink-0 rounded-xl overflow-hidden cursor-pointer">
+              <Link
+                href={item.slug}
+                className="w-28 h-20 rounded-xl overflow-hidden flex-shrink-0"
+              >
                 <Image
                   src={item.image}
                   alt={item.title}
-                  width={96}
-                  height={96}
-                  className="w-full h-full"
+                  width={120}
+                  height={80}
+                  className="w-full h-full object-cover"
                 />
               </Link>
-              <div className="flex-1 flex flex-col justify-between">
-                <Link href={item.slug} className="hover:text-primary block">
-                  <h2 className="text-secondary-text font-semibold text-sm leading-tight hover:text-primary line-clamp-3">
+
+              <div className="flex flex-col justify-between flex-1">
+                <Link href={item.slug}>
+                  <h2 className="text-sm font-semibold line-clamp-3 hover:text-primary">
                     {item.title}
                   </h2>
                 </Link>
-                <div className="flex justify-between text-muted-foreground text-xs items-end">
+
+                <div className="flex justify-between text-xs text-muted-foreground">
                   <span>{humanizeDate(item.timeAgo)}</span>
-                  <div className="flex items-center gap-1">
+                  <span className="flex items-center gap-1">
                     <BookOpen className="w-3 h-3" />
-                    <span>{getReadTime(item.readTime)}</span>
-                  </div>
+                    {getReadTime(item.readTime)}
+                  </span>
                 </div>
               </div>
             </div>
@@ -98,7 +101,54 @@ const NewsCard = ({ featured, related }: NewsCardProps) => {
   );
 };
 
-// Slugs for categories you want to show
+const MobileNewsCard = ({ title, related }: { title: string; related: NewsItem[] }) => {
+  return (
+    <div className="rounded-2xl border border-border bg-background p-4">
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="text-lg font-medium">{title}</h3>
+        <span className="text-sm text-muted-foreground cursor-pointer">
+          View more
+        </span>
+      </div>
+
+      <div className="space-y-4">
+        {related.map((item) => (
+          <Link
+            key={item.id}
+            href={item.slug}
+            className="flex gap-3 items-start"
+          >
+            <div className="w-14 h-14 rounded-lg overflow-hidden flex-shrink-0">
+              <Image
+                src={item.image}
+                alt={item.title}
+                width={56}
+                height={56}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="flex-1">
+              <p className="text-sm font-medium leading-snug line-clamp-2">
+                {item.title}
+              </p>
+
+              <div className="flex justify-between text-xs text-muted-foreground mt-1">
+                <span>{humanizeDate(item.timeAgo)}</span>
+                <span className="flex items-center gap-1">
+                  <BookOpen className="w-3 h-3" />
+                  {getReadTime(item.readTime)}
+                </span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+
 const categories = [
   { title: "Bitcoin News", slug: "bitcoin-news" },
   { title: "Ethereum News", slug: "ethereum-news" },
@@ -113,12 +163,11 @@ export default async function NewsCategory() {
         { method: "GET", cache: "no-store" }
       );
 
-      if (!posts || posts.length === 0) {
+      if (!posts?.length) {
         return { title: cat.title, slug: cat.slug, featured: null, related: [] };
       }
 
-      const featuredPost = posts[0];
-      const relatedPosts = posts.slice(1);
+      const [featuredPost, ...relatedPosts] = posts;
 
       return {
         title: cat.title,
@@ -144,17 +193,48 @@ export default async function NewsCategory() {
   );
 
   return (
-    <div className="w-full mx-auto px-4">
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 xl:gap-6 gap-2 items-stretch">
-        {newsCards.map((card) =>
-          card.featured ? (
-            <div key={card.slug} className="flex flex-col h-full">
-              <h2 className="text-3xl font-normal text-foreground text-center mb-[1.44rem] ">
-                {card.title}
-              </h2>
-              <NewsCard featured={card.featured} related={card.related} />
-            </div>
-          ) : null
+    <div className="w-full px-4">
+      <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory md:hidden scrollbar-hide">
+        {newsCards.map(
+          (card) =>
+            card.featured && (
+              <div
+                key={card.slug}
+                className="min-w-[320px] snap-start"
+              >
+                <MobileNewsCard
+                  title={card.title}
+                  related={[card.featured, ...card.related]}
+                />
+              </div>
+            )
+        )}
+      </div>
+      <div
+        className="
+          hidden md:flex flex-col gap-8
+          md:flex-row md:overflow-x-auto md:space-x-6 md:gap-0 md:snap-x md:snap-mandatory
+          lg:grid lg:grid-cols-2 xl:grid-cols-3 lg:gap-6
+        "
+      >
+        {newsCards.map(
+          (card) =>
+            card.featured && (
+              <div
+                key={card.slug}
+                className="
+                  flex flex-col h-full
+                  md:min-w-[420px] md:max-w-[420px] md:snap-start
+                  lg:min-w-0 lg:max-w-none
+                "
+              >
+                <h2 className="text-2xl md:text-3xl font-normal text-center mb-6">
+                  {card.title}
+                </h2>
+
+                <NewsCard featured={card.featured} related={card.related} />
+              </div>
+            )
         )}
       </div>
     </div>

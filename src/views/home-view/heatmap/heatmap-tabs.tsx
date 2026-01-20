@@ -9,7 +9,7 @@ export default function HeatMapTabs() {
   const tabs = ["Volume", "Charge", "Liquidation", "Open Interest"]
 
   return (
-    <div className="w-full bg-[#cfcfcf] rounded-md flex flex-col items-center p-1">
+    <div className="w-full bg-gray-100 rounded-md flex flex-col items-center p-1">
     <div className="flex w-full space-x-0 items-center justify-start">
   
         {tabs.map((tab) => (

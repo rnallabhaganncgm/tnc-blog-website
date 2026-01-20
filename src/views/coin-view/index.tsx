@@ -5,6 +5,8 @@ import React from "react"
 import { PriceCard } from "./price-card"
 import PriceDetails from "./price-details"
 import { SwiperCard } from "./swiper-card"
+import AllIndicesTable from "./all-indices-table"
+import Disclosure from "./disclosure"
 import Image from "next/image"
 
 export const Coins = () => {
@@ -75,6 +77,19 @@ export const Coins = () => {
 
         </div>
       </MaxWidthWrapper>
+
+      <div className="mt-20">
+        <MaxWidthWrapper>
+        <AllIndicesTable />
+      </MaxWidthWrapper>
+      </div>
+
+      <div className="mt-20">
+        <MaxWidthWrapper>
+        <Disclosure />
+      </MaxWidthWrapper>
+      </div>
+
     </div>
   )
 }

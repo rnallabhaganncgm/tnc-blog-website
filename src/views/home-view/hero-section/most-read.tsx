@@ -66,7 +66,6 @@ export default function MostRead() {
     setCategory(categories[0]?.name ?? null);
   }, [categories]);
 
-  // ✅ Improved accurate filtering logic
   const filteredPosts = posts.filter((post: Post) => {
     if (category && post.category_name !== category) return false;
 

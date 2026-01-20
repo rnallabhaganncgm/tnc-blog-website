@@ -9,7 +9,6 @@ interface PinnedArticlesProps {
   posts: Post[];
 }
 
-// Helper to strip HTML tags
 const stripHtml = (htmlString: string): string => {
   if (!htmlString) return "";
   return htmlString.replace(/<[^>]*>/g, "").replace(/\n/g, " ").trim();
@@ -18,7 +17,6 @@ const stripHtml = (htmlString: string): string => {
 const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
   const mainPost = posts[0];
 
-  // Example: get formatted date/time
   const postDate = new Date(mainPost.post_date);
   const formattedDate = postDate.toLocaleDateString();
   const formattedTime = postDate.toLocaleTimeString(undefined, {
@@ -42,7 +40,6 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
         href={`/${mainPost.slug}`}
         className="block w-full max-w-full bg-white rounded-3xl overflow-hidden shadow-lg transition-transform hover:scale-[1.01] duration-200"
       >
-        {/* Image Section */}
         <div className="relative aspect-video sm:aspect-[4/3] md:aspect-[5/3] overflow-hidden">
           {mainPost.thumbnail_url ? (
             <Image
@@ -57,10 +54,7 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
             <div className="bg-gray-200 w-full h-full" />
           )}
         </div>
-
-        {/* Content Overlay Section */}
         <div className="p-4 sm:p-5 bg-[#1C1C1E] -mt-6 sm:-mt-8 rounded-t-2xl relative z-10 space-y-3">
-          {/* Category + Title + Icon */}
           <div className="flex justify-between items-start gap-3">
             <div className="flex-1 space-y-2">
               <span className="text-primary font-medium text-sm">
@@ -77,17 +71,12 @@ const PinnedArticles = ({ posts }: PinnedArticlesProps) => {
               style={{ transform: "scaleX(-1)" }}
             />
           </div>
-
-          {/* Timing + Date */}
           <div className="flex justify-between items-center text-sm text-gray-400 font-medium">
             <span>{formattedTime} ago</span>
             <span>{formattedDate}</span>
           </div>
         </div>
       </Link>
-
-
-      
       <div className="space-y-5 mt-5">
         {posts.slice(1, 4).map((a, i) => (
           <div key={a.ID}>

@@ -1,5 +1,6 @@
 import MaxWidthWrapper from "@/components/max-width-wrapper";
 import React from "react";
+import TrendingBanner from "./trending-banner";
 import HeroSection from "./hero-section";
 import EditorsChoice from "./editors-choice";
 import NewsCategory from "./news-category";
@@ -12,21 +13,27 @@ import Heatmap from "./heatmap";
 import ExchangeNews from "./exchange-news";
 import UpcomingEvents from "./events";
 import Newsletter from "./news-letter";
+import PremiumPartnersPage from "./premium-partners";
+import PodcastPage from "./podcast";
+import { Interview } from "./interview";
 
 
 function HomeView() {
   return (
     <div className="flex flex-col gap-20">
-      <Image
-        src="/assets/trending.png"
-        alt="Hero Image"
-        width={1920}
-        height={1080}
-        className="w-full h-full px-24"
-      />
+      
+      <MaxWidthWrapper>
+        <TrendingBanner />
+      </MaxWidthWrapper>
+
       <MaxWidthWrapper>
         <HeroSection />
       </MaxWidthWrapper>
+
+      <MaxWidthWrapper>
+        <PremiumPartnersPage />
+      </MaxWidthWrapper>
+
       <MaxWidthWrapper>
         <EditorsChoice />
       </MaxWidthWrapper>
@@ -38,12 +45,7 @@ function HomeView() {
         <PricePrediction />
       </MaxWidthWrapper>
 
-      <div className="bg-[#14151e]">
-        <MaxWidthWrapper>
-          <UpcomingEvents />
-        </MaxWidthWrapper>
-
-      </div>
+      
 
       <Image
         src="/assets/banner-2.png"
@@ -59,9 +61,22 @@ function HomeView() {
         </div>
       </MaxWidthWrapper>
 
+
+      <MaxWidthWrapper>
+        <PodcastPage />
+      </MaxWidthWrapper>
+
       <MaxWidthWrapper>
         <ExchangeNews />
       </MaxWidthWrapper>
+
+      <div className="bg-[#14151e]">
+        <MaxWidthWrapper>
+          <UpcomingEvents />
+        </MaxWidthWrapper>
+      </div>
+
+      
 
 
 
@@ -74,6 +89,10 @@ function HomeView() {
           <TrendingNews />
         </MaxWidthWrapper>
       </div>
+
+      <MaxWidthWrapper>
+        <Interview />
+      </MaxWidthWrapper>
 
       <MaxWidthWrapper>
         <Newsletter />

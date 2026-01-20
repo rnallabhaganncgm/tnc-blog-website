@@ -1,10 +1,5 @@
 import Image from "next/image";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-} from "@/components/ui/card"; // Import shadcn Card components
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { BookOpen, StickyNote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { apiClient } from "@/lib/apiClient";
@@ -22,72 +17,78 @@ const EditorsChoice = async () => {
     }
   );
 
-  if (!posts) return;
+  if (!posts || posts.length === 0) return null;
 
   const formatDate = (dateString: string): string => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-US", {
-      month: "short", // "Nov"
-      day: "2-digit", // "11"
-      year: "numeric", // "2024"
+      month: "short",
+      day: "2-digit",
+      year: "numeric",
     });
   };
 
   return (
     <div className="mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-       <SectionHeader title="Editors" subTitle="Editors" />
-
-        <div className="flex gap-3 w-full sm:w-auto">
-          <Button
-            variant="outline"
-            className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm "
-          >
-            More Articles <StickyNote />
-          </Button>
-        </div>
+      <div className="flex justify-between items-center mb-8">
+        <SectionHeader title="Editors" subTitle="Editors" />
+        <Button
+          variant="outline"
+          className="flex items-center gap-2 rounded-md border border-black px-3 py-2 text-sm"
+        >
+          More Articles <StickyNote />
+        </Button>
       </div>
-
-      {/* News Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div
+        className="
+          grid grid-cols-1 gap-5
+          md:flex md:overflow-x-auto md:snap-x md:snap-mandatory md:pb-4
+          lg:grid lg:grid-cols-4 lg:overflow-visible
+          scrollbar-hide
+        "
+      >
         {posts.map((post, index) => (
-          <Card
+          <div
             key={index}
-            className="rounded-xl overflow-hidden p-0 border  gap-0"
+            className="
+              md:w-1/2 md:flex-shrink-0 md:snap-start
+              lg:w-auto
+            "
           >
-            <CardHeader className="p-[0.88rem] gap-0">
-              <div className="relative h-48 w-full">
-                <Image
-                  src={post?.thumbnail_url ?? ""}
-                  alt={post.post_title}
-                  fill
-                  className="object-cover rounded-2xl"
-                />
-              </div>
-            </CardHeader>
-            <CardContent className="px-4 pt-2 pb-0 gap-0">
-              <Link
-                href={post.slug}
-                className="text-base font-medium mb-2 hover:text-primary line-clamp-2"
-              >
-                {post.post_title}
-              </Link>
-            </CardContent>
-            <CardFooter className="px-4 pb-4  gap-0">
-              <div className="flex flex-wrap items-center justify-between w-full text-xs text-muted-foreground">
-                <div className="flex items-center gap-1">
-                  <span>{humanizeDate(post.post_date)}</span>
-                  <span className="mx-1">•</span>
-                  <span>{formatDate(post.post_date)}</span>
+            <Card className="rounded-xl overflow-hidden p-0 border h-full">
+              <CardHeader className="p-[0.88rem]">
+                <div className="relative h-48 w-full">
+                  <Image
+                    src={post.thumbnail_url || "/assets/placeholder.jpg"}
+                    alt={post.post_title}
+                    fill
+                    className="object-cover rounded-2xl"
+                  />
                 </div>
-                <div className="flex items-center gap-2 mt-2 sm:mt-0">
-                  <BookOpen className="w-4 h-4" />
-                  <span>{getReadTime(post.post_content)}</span>
+              </CardHeader>
+              <CardContent className="px-4 pt-2 pb-0">
+                <Link
+                  href={post.slug}
+                  className="block text-base font-medium mb-2 hover:text-primary line-clamp-2"
+                >
+                  {post.post_title}
+                </Link>
+              </CardContent>
+              <CardFooter className="px-4 pb-4">
+                <div className="flex items-center justify-between w-full text-xs text-muted-foreground">
+                  <div className="flex items-center gap-1">
+                    <span>{humanizeDate(post.post_date)}</span>
+                    <span className="mx-1">•</span>
+                    <span>{formatDate(post.post_date)}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <BookOpen className="w-4 h-4" />
+                    <span>{getReadTime(post.post_content)}</span>
+                  </div>
                 </div>
-              </div>
-            </CardFooter>
-          </Card>
+              </CardFooter>
+            </Card>
+          </div>
         ))}
       </div>
     </div>

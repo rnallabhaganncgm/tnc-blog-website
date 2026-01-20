@@ -1,4 +1,3 @@
-// app/components/PressReleaseClient.tsx
 "use client";
 
 import { ArrowLeft, ArrowRight, BookOpen, StickyNote } from "lucide-react";
@@ -20,7 +19,6 @@ interface Props {
 export default function PressReleaseSwiper({ posts }: Props) {
   return (
     <div className="mx-auto px-4 py-6">
-      {/* Header */}
       <div className="flex justify-between items-center mb-8">
         <SectionHeader title="Releases" subTitle="Press Release" />
 
@@ -31,9 +29,37 @@ export default function PressReleaseSwiper({ posts }: Props) {
           More articles <StickyNote />
         </Button>
       </div>
-
-      {/* Swiper */}
-      <div className="relative">
+      <div className="flex flex-col gap-4 sm:hidden">
+        {posts.map((post) => (
+          <div
+            key={post.ID}
+            className="flex items-center gap-4 border rounded-xl p-2"
+          >
+            <div className="flex-1">
+              <Link
+                href={post.slug}
+                className="font-semibold text-base leading-tight hover:text-primary line-clamp-2"
+              >
+                {post.post_title}
+              </Link>
+              <div className="flex items-center text-xs text-muted-foreground mt-2 gap-2">
+                <span>{humanizeDate(post.post_date)}</span>
+                <span>•</span>
+                <span>{getReadTime(post.post_content)}</span>
+              </div>
+            </div>
+            <div className="relative w-38 h-22 flex-shrink-0">
+              <Image
+                src={post.thumbnail_url || "/placeholder.png"}
+                alt={post.post_title}
+                fill
+                className="object-cover rounded-lg"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="relative hidden sm:block">
         <div className="absolute left-0 top-1/2 -translate-y-1/2 -ml-8 z-10 flex items-center justify-center p-3 rounded-full border border-foreground">
           <Button
             id="prevBtn"
@@ -43,8 +69,6 @@ export default function PressReleaseSwiper({ posts }: Props) {
             <ArrowLeft className="h-6 w-6 text-background" />
           </Button>
         </div>
-
-        {/* Decorative Circle for Next */}
         <div className="absolute right-0 top-1/2 -translate-y-1/2 -mr-8 z-10 flex items-center justify-center p-3 rounded-full border border-foreground">
           <Button
             id="nextBtn"
@@ -54,7 +78,6 @@ export default function PressReleaseSwiper({ posts }: Props) {
             <ArrowRight className="h-6 w-6 text-background" />
           </Button>
         </div>
-
         <div className="w-[90%] mx-auto">
           <Swiper
             modules={[Navigation]}
@@ -62,7 +85,6 @@ export default function PressReleaseSwiper({ posts }: Props) {
             slidesPerView={4}
             navigation={{ prevEl: "#prevBtn", nextEl: "#nextBtn" }}
             breakpoints={{
-              320: { slidesPerView: 1 },
               640: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
               1280: { slidesPerView: 4 },
@@ -90,6 +112,7 @@ export default function PressReleaseSwiper({ posts }: Props) {
                       <span>{humanizeDate(post.post_date)}</span>
                       <span>•</span>
                       <span>{getReadTime(post.post_content)}</span>
+
                       <div className="flex items-center ml-auto gap-2">
                         <BookOpen className="h-4 w-4 text-[#717171]" />
                         <span>Read</span>
