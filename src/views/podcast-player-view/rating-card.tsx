@@ -9,7 +9,6 @@ export const RatingCard = () => {
 
   const handleRating = (value: number) => {
     setRating(value);
-    // Handle rating submission logic here
     console.log("Rating submitted:", value);
   };
 

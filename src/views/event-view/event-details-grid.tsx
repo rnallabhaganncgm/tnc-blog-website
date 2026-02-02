@@ -29,10 +29,7 @@ const EventDetailsGrid = ({
         <div className="">
             <h2 className="uppercase text-xs/[1rem] text-primary tracking-[0.075rem]">Details</h2>
             <h3 className="text-base/normal  text-foreground mt-4 ">Event Information</h3>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-
-                {/* Date & Time */}
                 <Card className="rounded-2xl">
                     <CardContent className="p-6 flex gap-4">
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
@@ -49,8 +46,6 @@ const EventDetailsGrid = ({
                         </div>
                     </CardContent>
                 </Card>
-
-                {/* Venue */}
                 <Card className="rounded-2xl">
                     <CardContent className="p-6 flex gap-4">
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
@@ -67,8 +62,6 @@ const EventDetailsGrid = ({
                         </div>
                     </CardContent>
                 </Card>
-
-                {/* Hosted By */}
                 <Card className="rounded-2xl">
                     <CardContent className="p-6 flex gap-4">
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
@@ -85,8 +78,6 @@ const EventDetailsGrid = ({
                         </div>
                     </CardContent>
                 </Card>
-
-                {/* Event Type */}
                 <Card className="rounded-2xl">
                     <CardContent className="p-6 flex gap-4">
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
@@ -103,8 +94,6 @@ const EventDetailsGrid = ({
                         </div>
                     </CardContent>
                 </Card>
-
-                {/* Contact — full width */}
                 <Card className="rounded-2xl md:col-span-2">
                     <CardContent className="p-6 flex gap-4">
                         <div className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">

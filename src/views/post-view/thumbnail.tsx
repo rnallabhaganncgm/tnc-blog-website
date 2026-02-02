@@ -10,7 +10,6 @@ interface ThumbnailProps {
 export const Thumbnail = ({ thumbnailUrl }: ThumbnailProps) => {
   return (
     <div className={styles.thumbnailWrapper}>
-      {/* Image */}
       <div className={styles.thumbnailImageWrapper}>
         <Image
           src={thumbnailUrl || "/assets/thumbnail.png"}
@@ -21,8 +20,6 @@ export const Thumbnail = ({ thumbnailUrl }: ThumbnailProps) => {
           priority={true}
         />
       </div>
-
-      {/* Stats */}
       <div className={styles.thumbnailStats}>
         <div className={styles.thumbnailStatItem}>
           <span>1.2k</span>

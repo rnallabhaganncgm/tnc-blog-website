@@ -43,7 +43,6 @@ const faqs: FAQ[] = [
 ];
 
 export default function FrequentlyAsked() {
-  // ✅ ALL CLOSED INITIALLY
   const [openId, setOpenId] = useState<number>(0);
 
   const toggle = (id: number) => {
@@ -52,15 +51,13 @@ export default function FrequentlyAsked() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-6">
-      {/* Header */}
       <div className="flex items-center gap-2">
         <span className="w-2 h-6 bg-primary" />
-        <h2 className="text-3xl font-semibold">
+        <h2 className="text-3xl font-semibold text-black dark:text-white">
           FREQUENTLY ASKED QUESTIONS
         </h2>
       </div>
 
-      {/* FAQ List */}
       <div className="space-y-2">
         {faqs.map((faq) => {
           const isOpen = openId === faq.id;
@@ -69,7 +66,9 @@ export default function FrequentlyAsked() {
             <div
               key={faq.id}
               className={`rounded-xl border transition-all ${
-                isOpen ? "bg-[#E9FFFF] border-transparent" : "bg-white"
+                isOpen
+                  ? "bg-[#93a8a8] dark:bg-gray-800 border-transparent"
+                  : "bg-white dark:bg-black/50 border-gray-200 dark:border-gray-700"
               }`}
             >
               <button
@@ -77,25 +76,28 @@ export default function FrequentlyAsked() {
                 className="w-full flex items-center justify-between px-6 py-8 text-left"
               >
                 <div className="flex items-center gap-4">
-                  <span className="text-lg font-medium text-black">
+                  <span className="text-lg font-medium text-black dark:text-white">
                     {String(faq.id).padStart(2, "0")}
                   </span>
+
                   <span
                     className={`font-medium text-xl ${
-                      isOpen ? "text-black" : "text-[#2D2D7B]"
+                      isOpen
+                        ? "text-black dark:text-white"
+                        : "text-[#2D2D7B] dark:text-gray-300"
                     }`}
                   >
                     {faq.question}
                   </span>
                 </div>
 
-                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-[#E6ECFF] text-[#2D2D7B]">
+                <span className="flex items-center justify-center w-6 h-6 rounded-md bg-[#E6ECFF] dark:bg-gray-700 text-[#2D2D7B] dark:text-gray-200">
                   {isOpen ? <Minus size={16} /> : <Plus size={16} />}
                 </span>
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-6 pl-[4.2rem] text-md text-gray-600 leading-relaxed">
+                <div className="px-6 pb-6 pl-[4.2rem] text-md text-gray-600 dark:text-gray-400 leading-relaxed">
                   {faq.answer}
                 </div>
               )}

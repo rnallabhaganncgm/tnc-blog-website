@@ -51,9 +51,7 @@ export const PriceCalculator = () => {
             </CardHeader>
 
             <CardContent>
-                {/* INPUTS */}
                 <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch md:items-end gap-3 mb-8">
-                    {/* BTC */}
                     <div>
                         <Label className="text-xs font-semibold text-muted-foreground uppercase mb-2 block">
                             BTC Amount
@@ -67,8 +65,6 @@ export const PriceCalculator = () => {
                         />
                         <p className="text-sm text-muted-foreground mt-2">Bitcoin</p>
                     </div>
-
-                    {/* SWAP */}
                     <div className="flex items-center justify-center md:pb-8">
                         <Button
                             size="icon"
@@ -77,8 +73,6 @@ export const PriceCalculator = () => {
                             <FaArrowRightArrowLeft size={14} />
                         </Button>
                     </div>
-
-                    {/* USD */}
                     <div>
                         <Label className="text-xs font-semibold text-muted-foreground uppercase mb-2 block">
                             USD Value
@@ -93,8 +87,6 @@ export const PriceCalculator = () => {
                         <p className="text-sm text-muted-foreground mt-2">US Dollar</p>
                     </div>
                 </div>
-
-                {/* STATS */}
                 <div className="grid grid-cols-3 gap-3 mb-10">
                     <Stat label="Total Value" value={totalValue} />
                     <Stat
@@ -103,8 +95,6 @@ export const PriceCalculator = () => {
                     />
                     <Stat label="Est. Fees (0.1%)" value={fees} />
                 </div>
-
-                {/* CTA */}
                 <Button
                     variant="default"
                     className="w-full h-10 bg-foreground ">

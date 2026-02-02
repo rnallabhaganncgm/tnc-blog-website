@@ -20,7 +20,6 @@ const RelatedEventCard = ({
 }: RelatedEventCardProps) => {
   return (
     <Card className="overflow-hidden rounded-2xl bg-background border-border p-0 m-0 gap-0">
-      {/* Image */}
       <div className="relative h-48 w-full">
         <Image
           src={image}
@@ -29,8 +28,6 @@ const RelatedEventCard = ({
           className="object-cover"
         />
       </div>
-
-      {/* Content */}
       <CardContent className="p-6 space-y-4">
         <h3 className="text-base/tight font-normal">
           {title}

@@ -15,7 +15,6 @@ import {
   Dialog,
   DialogContent,
   DialogTrigger,
-  DialogClose,
 } from "@/components/ui/dialog";
 
 interface RoleFull {
@@ -80,14 +79,14 @@ export default function RoleDetailsPage(): React.ReactElement {
 
   if (!role) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <p>Role not found.</p>
+      <div className="min-h-screen flex items-center justify-center px-4 bg-white dark:bg-black">
+        <p className="text-gray-700 dark:text-gray-300">Role not found.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-800 pb-12">
+    <div className="min-h-screen bg-white dark:bg-[#0e0e10] text-slate-800 dark:text-gray-200 pb-12">
       <div className="flex justify-center">
         <div className="relative w-full max-w-7xl h-32 sm:h-36 md:h-44 lg:h-46 overflow-hidden">
           <Image
@@ -97,39 +96,42 @@ export default function RoleDetailsPage(): React.ReactElement {
             priority
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
-          <div className="absolute " />
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <main className="lg:col-span-2">
-          <h1 className="text-2xl sm:text-3xl font-bold mb-2">{role.title}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold mb-2 text-gray-900 dark:text-white">
+            {role.title}
+          </h1>
           <div className="w-84 h-1.5 bg-[#06a89a] mb-4" />
 
           <div className="flex flex-wrap items-center gap-2 mb-6">
-            <span className="text-md px-4 py-1 border rounded-md">
+            <span className="text-md px-4 py-1 border rounded-md border-gray-300 dark:border-gray-700">
               {role.type}
             </span>
-            <span className="text-md px-4 py-1 border rounded-md">
+            <span className="text-md px-4 py-1 border rounded-md border-gray-300 dark:border-gray-700">
               {role.location}
             </span>
-            <span className="text-md px-4 py-1 border rounded-md">
+            <span className="text-md px-4 py-1 border rounded-md border-gray-300 dark:border-gray-700">
               {role.workmode ?? "Remote"}
             </span>
           </div>
 
-          <p className="text-md text-slate-700 mb-6 leading-relaxed">
+          <p className="text-md text-slate-700 dark:text-gray-300 mb-6 leading-relaxed">
             {role.description}
           </p>
 
-          <h3 className="text-lg font-semibold mb-3">Key Responsibilities:</h3>
+          <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
+            Key Responsibilities:
+          </h3>
           <ul className="list-disc pl-6 mb-6 text-md space-y-2">
             {role.responsibilities?.map((r, i) => (
               <li key={i}>{r}</li>
             ))}
           </ul>
 
-          <h3 className="text-lg font-semibold mb-3">
+          <h3 className="text-lg font-semibold mb-3 text-gray-900 dark:text-white">
             Qualifications and Skills:
           </h3>
           <ul className="list-disc pl-6 text-md space-y-2">
@@ -138,7 +140,8 @@ export default function RoleDetailsPage(): React.ReactElement {
             ))}
           </ul>
         </main>
-        <aside className="border rounded p-6 flex flex-col gap-4 h-80">
+
+        <aside className="border border-gray-200 dark:border-gray-800 rounded p-6 flex flex-col gap-4 h-80 bg-white dark:bg-gray-900">
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
               <button className="w-full bg-black text-white py-4 text-xl font-medium">
@@ -147,43 +150,37 @@ export default function RoleDetailsPage(): React.ReactElement {
             </DialogTrigger>
 
             <DialogContent className="sm:max-w-3xl">
+              <ApplyForm roleTitle={role.title} />
 
-              <ApplyForm
-                roleTitle={role.title}
-              />
-
-              <DialogClose asChild>
-                <button
-                  className="absolute top-3 right-3 text-slate-400 hover:text-slate-600"
-                  aria-label="Close"
-                >
-                  ✕
-                </button>
-              </DialogClose>
+              
             </DialogContent>
           </Dialog>
 
-          <div className="text-center text-xl text-slate-600 mt-2">Or</div>
-          <div className="text-center text-xl text-slate-600">
+          <div className="text-center text-xl text-slate-600 dark:text-gray-400 mt-2">
+            Or
+          </div>
+          <div className="text-center text-xl text-slate-600 dark:text-gray-400">
             Share This Job With Your Network
           </div>
+
           <div className="flex justify-center gap-3">
-            <a className="p-4 border rounded cursor-pointer">
+            <a className="p-4 border border-gray-300 dark:border-gray-700 rounded cursor-pointer">
               <FaXTwitter size={26} />
             </a>
-            <a className="p-4 border rounded cursor-pointer">
+            <a className="p-4 border border-gray-300 dark:border-gray-700 rounded cursor-pointer">
               <FaTelegramPlane size={26} />
             </a>
-            <a className="p-4 border rounded cursor-pointer">
+            <a className="p-4 border border-gray-300 dark:border-gray-700 rounded cursor-pointer">
               <FaLinkedinIn size={26} />
             </a>
-            <a className="p-4 border rounded cursor-pointer">
+            <a className="p-4 border border-gray-300 dark:border-gray-700 rounded cursor-pointer">
               <FaInstagram size={26} />
             </a>
-            <a className="p-4 border rounded cursor-pointer">
+            <a className="p-4 border border-gray-300 dark:border-gray-700 rounded cursor-pointer">
               <FaFacebookF size={26} />
             </a>
           </div>
+
           <div className="h-4 bg-[#06a89a] mt-4" />
         </aside>
       </div>

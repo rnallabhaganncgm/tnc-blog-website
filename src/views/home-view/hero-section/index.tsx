@@ -27,7 +27,7 @@ const HeroSection = async () => {
           <div className="order-3 md:order-4">
             <div className="bg-muted rounded-2xl p-4 shadow-md text-center">
               <p className="text-sm font-semibold">Advertisement</p>
-              <div className="mt-3 aspect-[4/4] bg-gray-200 rounded-xl" />
+              <div className="mt-3 aspect-[4/4] bg-gray-200 dark:bg-gray-600 rounded-xl" />
             </div>
           </div>
           <div className="order-4 md:order-3 md:hidden block lg:block">

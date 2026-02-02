@@ -37,8 +37,6 @@ export const EventView = () => {
         <>
             <MaxWidthWrapper className="my-10">
                 <div className="flex w-full items-center justify-between h-12">
-
-                    {/* Left */}
                     <div className="flex items-center gap-2">
                         <Avatar className="w-9 h-9">
                             <AvatarImage
@@ -53,8 +51,6 @@ export const EventView = () => {
                             <span className="text-xs">Ethereum Foundation</span>
                         </div>
                     </div>
-
-                    {/* Right */}
                     <span className="flex items-center gap-1 text-sm text-secondary-text">
                         <GoPeople size={16} />
                         85 Going
@@ -103,10 +99,6 @@ export const EventView = () => {
                         Share
                     </Button>
                 </div>
-
-
-
-                {/* Tags */}
                 <div className="flex flex-wrap gap-2 text-secondary-text items-center mt-5 text-sm/tight">
                     {tags.map((tag, index) => (
                         <span
@@ -174,8 +166,7 @@ export const EventView = () => {
             </MaxWidthWrapper>
             <Separator className="w-full bg-[#EDEDED]" />
 
-            <MaxWidthWrapper className="my-16">
-            {/* LOCATION */}
+            {/* <MaxWidthWrapper className="my-16">
             <div className="mb-10">
                 <h2 className="uppercase text-xs text-primary tracking-[0.12rem]">
                 Location
@@ -184,12 +175,9 @@ export const EventView = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* LEFT – MAP PLACEHOLDER */}
                 <div className="rounded-2xl border border-[#E5F4FF] bg-[#EEF9F9] h-[320px] flex items-center justify-center">
                 <CiLocationOn size={48} className="text-primary" />
                 </div>
-
-                {/* RIGHT – VENUE DETAILS */}
                 <div className="rounded-2xl border border-[#E5F4FF] p-6">
                 <div className="flex items-start gap-3">
                     <CiLocationOn size={20} className="text-primary mt-1" />
@@ -225,7 +213,7 @@ export const EventView = () => {
                 </Button>
                 </div>
             </div>
-            </MaxWidthWrapper>
+            </MaxWidthWrapper> */}
 
             <Separator className="w-full bg-[#EDEDED]" />
 
@@ -256,10 +244,6 @@ export const EventView = () => {
                     ]}
                 />
             </MaxWidthWrapper>
-
-
-
-
         </>
     );
 };

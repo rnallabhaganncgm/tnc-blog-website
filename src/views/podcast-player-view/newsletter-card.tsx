@@ -10,7 +10,6 @@ export const NewsletterCard = () => {
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle subscription logic here
     console.log("Subscribing email:", email);
   };
 

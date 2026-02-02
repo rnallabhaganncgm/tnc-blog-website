@@ -13,7 +13,6 @@ export const Coins = () => {
   return (
     <div className="mt-5">
       <MaxWidthWrapper>
-        {/* Top Price Section */}
         <div className="w-full h-full">
           <div className="flex flex-col lg:flex-row justify-between gap-10 lg:gap-5">
             <div className="order-1">
@@ -26,17 +25,11 @@ export const Coins = () => {
           </div>
         </div>
       </MaxWidthWrapper>
-
-      {/* Swiper Card Centered */}
       <div className="flex justify-center mt-10">
         <SwiperCard />
       </div>
-
-      {/* Info Section */}
       <MaxWidthWrapper>
         <div className="flex flex-col lg:flex-row flex-1 gap-10 mt-16">
-          
-          {/* Left Text Block */}
           <div className="order-1 flex-1">
             <h1 className="line-clamp-2 text-3xl font-semibold">
               Explore the Future of Digital Asset Investment with GMCI
@@ -63,8 +56,6 @@ export const Coins = () => {
               <h3 className="text-[#068482] ">Learn How GMCI Works </h3>
             </div>
           </div>
-
-          {/* Right Image */}
           <div className="order-2 flex-1 flex justify-center lg:justify-end">
             <Image
               src="/assets/digital-asset.png"

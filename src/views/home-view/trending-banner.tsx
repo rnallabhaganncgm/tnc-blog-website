@@ -7,30 +7,29 @@ export default function TrendingBanner() {
   return (
     <div className="w-full py-6">
       <div className="relative mx-auto max-w-7xl px-4">
-        {/* LG IMAGE OVERLAY */}
         <div
-          className="
-            absolute
-            top-1/2
-            left-10
-            -translate-y-1/2
-            hidden
-            lg:block
-            w-[300px]
-            h-[200px]
-            z-22
-          "
-        >
-          <Image
-            src="/assets/trending-post.png"
-            alt="Trending"
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
+  className="
+    absolute
+    top-1/2
+    left-10
+    -translate-y-1/2
+    hidden
+    lg:block
+    w-[300px]
+    h-[200px]
+    z-5
+    pointer-events-none
+  "
+>
+  <Image
+    src="/assets/trending-post.png"
+    alt="Trending"
+    fill
+    className="object-cover"
+    priority
+  />
+</div>
 
-        {/* BANNER */}
         <div
           className="
             relative
@@ -48,7 +47,6 @@ export default function TrendingBanner() {
             lg:pl-[170px]
           "
         >
-          {/* IMAGE (MOBILE + MD) */}
           <div
             className="
               relative
@@ -69,8 +67,6 @@ export default function TrendingBanner() {
               className="object-cover rounded-md"
             />
           </div>
-
-          {/* CONTENT */}
           <div className="flex-1 pr-4 lg:ml-44">
             <p className="text-teal-400 text-xs md:text-sm font-medium">
               Trending News
@@ -85,8 +81,6 @@ export default function TrendingBanner() {
               </span>
             </p>
           </div>
-
-          {/* ETH ICON */}
           <div className="hidden sm:flex items-center pr-6 lg:mt-8 md:w-26 md:mt-6 lg:w-42">
             <Image
               src="/assets/ethereum.png"
@@ -96,8 +90,6 @@ export default function TrendingBanner() {
               className="opacity-80"
             />
           </div>
-
-          {/* CLOSE */}
           <button className="absolute right-3 top-3 text-gray-400 hover:text-white">
             <X size={14} />
           </button>

@@ -45,8 +45,6 @@ function HomeView() {
         <PricePrediction />
       </MaxWidthWrapper>
 
-      
-
       <Image
         src="/assets/banner-2.png"
         alt="Banner Image"
@@ -61,7 +59,6 @@ function HomeView() {
         </div>
       </MaxWidthWrapper>
 
-
       <MaxWidthWrapper>
         <PodcastPage />
       </MaxWidthWrapper>
@@ -75,10 +72,6 @@ function HomeView() {
           <UpcomingEvents />
         </MaxWidthWrapper>
       </div>
-
-      
-
-
 
       <MaxWidthWrapper>
         <NewsCategory />
@@ -97,10 +90,6 @@ function HomeView() {
       <MaxWidthWrapper>
         <Newsletter />
       </MaxWidthWrapper>
-
-
-
-
 
     </div>
   );

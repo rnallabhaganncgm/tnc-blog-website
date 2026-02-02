@@ -22,7 +22,6 @@ export const SwiperCard = () => {
     { gemId: "DOT", category: "Infrastructure", price: "7.45", change: "+0.41%", changeColor: "#2ECC71" },
   ]
 
-  /* ---------- Swipe handlers ---------- */
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!sliderRef.current) return
@@ -42,7 +41,6 @@ export const SwiperCard = () => {
     sliderRef.current.scrollLeft = scrollLeft - walk
   }
 
-  /* ---------- Touch handlers ---------- */
 
   const handleTouchStart = (e: React.TouchEvent) => {
     if (!sliderRef.current) return
@@ -77,7 +75,6 @@ export const SwiperCard = () => {
             key={index}
             className="min-w-[21.75rem] h-[15.6875rem] p-6 rounded-[0.875rem] flex flex-col border border-border-coin bg-background select-none"
           >
-            {/* Top row */}
             <div className="flex items-center gap-2 mb-4">
               <span className="px-3 py-1 rounded-full border border-border-coin text-muted-foreground text-xs font-medium">
                 {card.gemId}
@@ -99,7 +96,6 @@ export const SwiperCard = () => {
               </Link>
             </div>
 
-            {/* Price + Chart */}
             <div className="flex flex-col flex-1 mt-2">
               <div>
                 <div className="text-4xl font-bold leading-none">

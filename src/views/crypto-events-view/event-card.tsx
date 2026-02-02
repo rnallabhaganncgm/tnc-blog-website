@@ -19,38 +19,40 @@ const EventCard = ({
   dateRange = "",
   imageSrc = "",
 }: EventCardProps) => {
-
-  /* ================= GRID VIEW ================= */
   if (viewType === "grid") {
     return (
-      <Card className="w-full overflow-hidden border bg-background p-3">
-        <div className="relative h-64 w-full">
+      <Card className="w-full overflow-hidden border bg-background p-2">
+        <div className="relative h-52 w-full">
           <Image
             src={imageSrc}
             alt={eventName}
             fill
-            className="object-cover rounded-xl"
+            className="object-cover rounded-lg"
           />
 
-          <Badge className="absolute top-4 right-4 bg-background text-black px-4 py-1.5 rounded-full">
+          <Badge className="absolute top-3 right-3 bg-background dark:bg-gray-700 text-black dark:text-white px-3 py-1 text-xs rounded-full">
             {dateRange}
           </Badge>
         </div>
-
-        <CardContent className="p-0 mt-3">
-          <div className="flex justify-between">
+        <CardContent className="p-0 mt-2">
+          <div className="flex justify-between items-start gap-2">
             <div>
-              <h4 className="text-base font-normal">{eventName}</h4>
-              <p className="text-[#000000B2] text-lg">{location}</p>
+              <h4 className="text-sm font-normal leading-tight">
+                {eventName}
+              </h4>
+              <p className="text-sm text-[#000000B2] dark:text-white">
+                {location}
+              </p>
             </div>
-            <span className="text-base">{eventType}</span>
+
+            <span className="text-sm whitespace-nowrap">
+              {eventType}
+            </span>
           </div>
         </CardContent>
       </Card>
     );
   }
-
-  /* ================= LIST VIEW ================= */
   return (
     <div className="grid grid-cols-[1fr_200px_200px] items-center px-6 py-5 border-b">
       <div className="flex items-center gap-4">

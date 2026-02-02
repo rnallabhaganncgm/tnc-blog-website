@@ -64,7 +64,6 @@ export function PodcastCarousel({ podcasts }: PodcastCarouselProps) {
                   : "0 10px 15px -3px rgba(0, 0, 0, 0.10), 0 4px 6px -4px rgba(0, 0, 0, 0.10)",
               }}
             >
-              {/* Image Section */}
               <div className="w-full h-full md:w-2xs md:h-2xs aspect-square relative shrink-0">
                 <Image
                   src={podcast.imageUrl}
@@ -73,8 +72,6 @@ export function PodcastCarousel({ podcasts }: PodcastCarouselProps) {
                   className="object-cover rounded-xl shadow-md"
                 />
               </div>
-
-              {/* Content Section */}
               <div className="w-full md:w-2/3 flex flex-col justify-center text-left">
                 <span className="text-muted-foreground uppercase text-sm mb-4">
                   {podcast.category}
@@ -108,10 +105,7 @@ export function PodcastCarousel({ podcasts }: PodcastCarouselProps) {
           </SwiperSlide>
         ))}
       </Swiper>
-
-      {/* Custom Navigation & Pagination Wrapper - Positioned Inside Card */}
       <div className=" absolute bottom-3 md:bottom-5 left-0 w-full z-10 flex items-center justify-between px-6 md:px-10 pointer-events-none">
-        {/* Centered Pagination */}
         <div className="absolute left-1/2 transform -translate-x-1/2 pointer-events-auto">
           <div
             className="
@@ -134,8 +128,6 @@ export function PodcastCarousel({ podcasts }: PodcastCarouselProps) {
   "
           ></div>
         </div>
-
-        {/* Right Aligned Navigation */}
         <div className="ml-auto flex gap-3 pointer-events-auto">
           <Button
             id="feature-prev-btn"

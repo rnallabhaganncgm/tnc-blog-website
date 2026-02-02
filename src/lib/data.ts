@@ -5,7 +5,6 @@ export interface CryptoData {
   color: string;
 }
 
-// Define colors from the design
 const colors = {
   green: "#089950",
   darkGreen: "#056636",
@@ -17,7 +16,6 @@ const colors = {
   lightPink: "#ffb2b9",
 };
 
-// Generate sample data for the top 100+ cryptocurrencies
 export function generateCryptoData(): CryptoData[] {
   return [
     { id: "btc", name: "Bitcoin", value: "$850.24 B", color: colors.green },
@@ -95,7 +93,7 @@ export function generateCryptoData(): CryptoData[] {
     { id: "keep", name: "Keep Network", value: "$0.06 B", color: colors.lightGreen },
     { id: "nu", name: "NuCypher", value: "$0.04 B", color: colors.red },
     { id: "mkr", name: "Maker", value: "$0.02 B", color: colors.lightPink },
-    // Additional cryptocurrencies
+
     { id: "iotx", name: "IoTeX", value: "$0.50 B", color: colors.mediumGreen },
     { id: "ont", name: "Ontology", value: "$0.48 B", color: colors.darkGreen },
     { id: "sc", name: "Siacoin", value: "$0.46 B", color: colors.lightRed },

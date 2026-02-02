@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 
-// Types
 interface PodcastCardProps {
   title: string;
   description: string;
@@ -53,7 +52,6 @@ export function PodcastCard({
             : "0 10px 30px -5px rgba(0, 0, 0, 0.15)",
         }}
       >
-        {/* IMAGE — 50% */}
         <div className="relative w-full h-full overflow-hidden">
           <Image
             src={imageUrl}
@@ -61,8 +59,6 @@ export function PodcastCard({
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-
-          {/* Duration Badge */}
           <div className="absolute top-3 right-3">
             <div
               className="px-2 py-1 rounded-full text-xs backdrop-blur-md"
@@ -72,10 +68,7 @@ export function PodcastCard({
             </div>
           </div>
         </div>
-
-        {/* CONTENT — 50% */}
         <div className="p-6 pt-7 flex flex-col justify-between gap-3  ">
-          {/* Category */}
           <span
             className="inline-block w-fit px-3 py-1 rounded-full text-xs font-medium "
             style={{
@@ -85,13 +78,9 @@ export function PodcastCard({
           >
             {category}
           </span>
-
-          {/* Title (2 lines max) */}
           <h3 className="text-sm font-bold leading-snug line-clamp-2 text-foreground group-hover:text-primary transition-colors">
             {title}
           </h3>
-
-          {/* Meta */}
           <div className="flex items-center justify-between text-xs text-secondary-text">
             {episodeNumber && <span>Episode {episodeNumber}</span>}
             <span className="ml-auto">{date}</span>

@@ -7,9 +7,6 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import SectionHeader from "@/components/section-header";
 
-/* =========================
-   TEMP UI DATA (UI ONLY)
-========================= */
 
 const posts = [
   {

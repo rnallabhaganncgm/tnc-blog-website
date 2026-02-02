@@ -34,8 +34,6 @@ export function CategoryPostCard({
 }: BlogNewsCardProps) {
     return (
         <Card className="w-full h-[12.1875rem] flex flex-row rounded-2xl overflow-hidden p-[0.88rem] gap-[1.5rem]">
-
-            {/* LEFT - IMAGE */}
             <CardContent className="p-0 h-full">
                 <Link href={link} className="block w-full h-full aspect-video rounded-2xl overflow-hidden">
                     <Image
@@ -47,19 +45,13 @@ export function CategoryPostCard({
                     />
                 </Link>
             </CardContent>
-
-            {/* RIGHT - CONTENT */}
             <div className="flex flex-col justify-between flex-1">
-
-                {/* TITLE + DESCRIPTION */}
                 <CardHeader className="p-0">
                     <CardTitle className="text-sm font-medium">{title}</CardTitle>
                     <CardDescription className="text-xs">
                         {description}
                     </CardDescription>
                 </CardHeader>
-
-                {/* FOOTER */}
                 <CardFooter className="p-0 pt-2 text-xs text-muted-foreground">
                     <div className="flex items-center justify-between w-full">
                         <div className="flex items-center gap-1">

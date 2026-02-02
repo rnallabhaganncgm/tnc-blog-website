@@ -29,17 +29,6 @@ const cryptoData = [
     {
         rank: 1,
         name: "Tether",
-        // ... (omitting lines for brevity in prompt logic, but I must match exact context for replace)
-        // I will just replace the top part and then the bottom part separately if needed, or do it in one if safe.
-        // The file is 348 lines. replace_file_content works on contiguous blocks.
-        // I need:
-        // 1. Line 16: imports.
-        // 2. Line 184: state.
-        // 3. Line 218: JSX.
-        // This requires `multi_replace_file_content`.
-
-        // But wait, the previous tool `replace_file_content` is safer if I can target large blocks.
-        // I'll try `multi_replace_file_content`.
         symbol: "USDT",
         price: "$0.9999",
         change24h: "+0.0%",
@@ -210,7 +199,6 @@ export const CryptoTable = () => {
 
     return (
         <div className="flex flex-col gap-4 mt-8">
-            {/* Filter Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-card p-2 rounded-xl border border-border">
                 <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto no-scrollbar">
                     {filters.map((filter) => (
@@ -275,7 +263,6 @@ export const CryptoTable = () => {
                                 <TableCell className="font-medium text-muted-foreground w-[50px]">{coin.rank}</TableCell>
                                 <TableCell>
                                     <div className="flex items-center gap-2">
-                                        {/* Placeholder for Icon */}
                                         <div className={`w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-white
                                         ${coin.name === 'Tether' ? 'bg-[#26A17B]' :
                                                 coin.name === 'USD Coin' ? 'bg-[#2775CA]' :
@@ -317,8 +304,6 @@ export const CryptoTable = () => {
                     </TableBody>
                 </Table>
             </div>
-
-            {/* Pagination Footer */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-4 rounded-xl border border-border bg-[#F8F9FB] dark:bg-[#1E1E1E] mt-2 shadow-sm relative">
                 <div className="flex items-center gap-2">
                     <span className="text-sm text-muted-foreground">Rows per page</span>

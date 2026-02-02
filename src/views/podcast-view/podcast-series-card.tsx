@@ -46,7 +46,6 @@ export function PodcastSeriesCard({
             : "0 20px 40px -10px rgba(0,0,0,0.15)",
         }}
       >
-        {/* IMAGE (TOP) */}
         <div className="relative w-full h-[55%] overflow-hidden">
           <Image
             src={imageUrl}
@@ -56,8 +55,6 @@ export function PodcastSeriesCard({
             priority
           />
         </div>
-
-        {/* CONTENT (BOTTOM) */}
         <div
           className="
             flex-1
@@ -69,17 +66,12 @@ export function PodcastSeriesCard({
             background: isDark ? "#0E0E0E" : "#FFFFFF",
           }}
         >
-          {/* Title */}
           <h2 className="text-3xl font-semibold text-foreground mb-2">
             {title}
           </h2>
-
-          {/* Host */}
           <p className="text-secondary-text text-base mb-4">
             {host}
           </p>
-
-          {/* Episodes badge */}
           <span
             className="w-fit px-4 py-1.5 rounded-full text-sm font-medium mb-6"
             style={{
@@ -89,13 +81,9 @@ export function PodcastSeriesCard({
           >
             {episodesCount} Episodes
           </span>
-
-          {/* Description */}
           <p className="text-secondary-text text-base leading-relaxed mb-10">
             {description}
           </p>
-
-          {/* CTA */}
           <div className="mt-auto flex justify-center">
             <span className="text-primary text-lg font-medium hover:underline">
               Listen

@@ -16,7 +16,7 @@ const Podcast = () => {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [duration] = useState(0); // dummy
+  const [duration] = useState(0); 
   const [playbackRate, setPlaybackRate] = useState(1);
   const [hoverProgress, setHoverProgress] = useState<number | null>(null);
 
@@ -45,7 +45,6 @@ const Podcast = () => {
 
   return (
     <div className="flex flex-col w-full items-start gap-8 px-4 lg:px-0">
-      {/* Header */}
       <div className="flex flex-col items-center justify-center gap-8 w-full">
         <div className="flex items-center justify-between w-full">
           <div className="relative w-full">
@@ -69,7 +68,6 @@ const Podcast = () => {
       </div>
 
       <div className="flex flex-col xl:flex-row items-stretch justify-between w-full gap-6">
-        {/* Featured */}
         <div className="flex flex-col w-64 rounded-xl overflow-visible">
           <Image
             src="/assets/podcast-1.png"
@@ -80,8 +78,6 @@ const Podcast = () => {
             height={400}
           />
         </div>
-
-        {/* Player */}
         <div className="flex flex-col w-full xl:w-[45%] justify-between gap-6">
           <div className="flex flex-col items-start gap-4">
             <Badge
@@ -101,8 +97,6 @@ const Podcast = () => {
               finance.
             </p>
           </div>
-
-          {/* Controls (Dummy) */}
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <Button
               variant="secondary"
@@ -160,8 +154,6 @@ const Podcast = () => {
             </Button>
           </div>
         </div>
-
-        {/* Episodes */}
         <div className="flex flex-col w-full xl:w-[28%] gap-6">
           {[1, 2].map((id) => (
             <Card

@@ -8,8 +8,6 @@ interface Params {
 
 export async function GET(req: Request, { params }: Params) {
   const { slug: categorySlug } = await params;
-
-  // Get "limit" from query params; default to 10 if not passed
   const { searchParams } = new URL(req.url);
   const limit = parseInt(searchParams.get("limit") || "10", 10);
 

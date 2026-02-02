@@ -37,8 +37,6 @@ export const AboutUs = () => {
           worldwide, with a diverse audience spanning all ages, particularly
           from the US, Russia, Bulgaria, India, and the UK.
         </p>
-
-        {/* JOIN US */}
         <h3
           className="
             relative
@@ -60,8 +58,6 @@ export const AboutUs = () => {
         >
           Join Us
         </h3>
-
-        {/* SOCIAL ICONS */}
         <div className="flex space-x-4 justify-center mb-20">
           {[
             { name: "Twitter", icon: <FaXTwitter /> },
@@ -82,8 +78,6 @@ export const AboutUs = () => {
             </Link>
           ))}
         </div>
-
-        {/* STATS */}
         <div className="bg-background flex items-center p-6 border border-border relative overflow-hidden mb-24">
           <div className="w-1.5 h-12 bg-primary absolute left-6 sm:left-10" />
           <div className="flex flex-wrap justify-between w-full ml-6 sm:ml-10 gap-y-8">
@@ -105,15 +99,12 @@ export const AboutUs = () => {
             <div className="w-[7.7rem] h-12 bg-primary block" />
           </div>
         </div>
-
-        {/* TEAM */}
         <h1 className="text-foreground text-[2rem] mb-2">Our Team</h1>
         <h3 className="text-secondary-text text-lg mb-10">
           The people behind NC Media
         </h3>
 
         <Tabs defaultValue="everyone" className="w-full">
-          {/* ✅ RESPONSIVE TAB LIST */}
           <TabsList
             className="
               w-full
@@ -199,8 +190,6 @@ export const AboutUs = () => {
             </TabsContent>
           ))}
         </Tabs>
-
-        {/* SUBSCRIBER */}
         <div className="mt-20">
           <Subscriber />
         </div>

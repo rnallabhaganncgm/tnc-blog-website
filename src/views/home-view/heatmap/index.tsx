@@ -9,14 +9,12 @@ import {
   type CryptoData as BaseCryptoData,
 } from "@/lib/data";
 
-/* ---------- TYPES ---------- */
 interface CryptoData extends BaseCryptoData, d3.SimulationNodeDatum {
   radius: number;
   x: number;
   y: number;
 }
 
-/* ---------- COMPONENT ---------- */
 export default function Heatmap() {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const containerWidth = 55 * 16;
@@ -24,7 +22,6 @@ export default function Heatmap() {
 
   const [data, setData] = useState<CryptoData[]>([]);
 
-  /* ---------- INIT DATA ---------- */
   useEffect(() => {
     const rawData: CryptoData[] = generateCryptoData().map((d) => ({
       ...d,
@@ -36,7 +33,6 @@ export default function Heatmap() {
     setData(rawData);
   }, [containerWidth, containerHeight]);
 
-  /* ---------- D3 RENDER ---------- */
   useEffect(() => {
     if (!svgRef.current || data.length === 0) return;
 
@@ -106,10 +102,8 @@ export default function Heatmap() {
     };
   }, [data, containerWidth, containerHeight]);
 
-  /* ---------- UI ---------- */
   return (
     <div className="space-y-14">
-      {/* HEADER */}
       <div className="flex items-start justify-between mt-10">
         <div className="relative">
           <h1 className="text-5xl text-[#0303031f] absolute bottom-3.5 font-black left-0">
@@ -128,14 +122,10 @@ export default function Heatmap() {
           <Expand className="w-5 h-5 cursor-pointer hover:text-black transition" />
         </div>
       </div>
-
-      {/* TABS */}
       <div className="space-y-3">
         <div className="w-fit">
           <HeatMapTabs />
         </div>
-
-        {/* HEATMAP */}
         <div className="flex items-center justify-center bg-[#84d8e9] rounded-2xl border-4 border-[#B8B8B8] w-full">
           <svg
             ref={svgRef}

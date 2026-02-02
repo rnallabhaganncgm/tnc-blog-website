@@ -13,7 +13,6 @@ import { Separator } from "@/components/ui/separator"
 
 const POSTS_PER_PAGE = 5
 
-// Demo card data
 const allCards = Array.from({ length: 32 }).map((_, idx) => ({
     imageUrl: "/assets/alt-2.png",
     title: `Cardano's Update #${idx + 1}`,
@@ -28,8 +27,6 @@ export const Category = () => {
     const [page, setPage] = useState(1)
     const lastPage = Math.ceil(allCards.length / POSTS_PER_PAGE)
     const paginatedCards = allCards.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE)
-
-    // Helper for rendering page numbers (with ... skip)
     const renderPageNumbers = () => {
         const numbers = []
         for (let i = 1; i <= lastPage; i++) {

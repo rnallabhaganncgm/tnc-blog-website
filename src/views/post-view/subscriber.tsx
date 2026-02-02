@@ -24,15 +24,12 @@ export default function Subscriber() {
 
   return (
     <div className={styles.subscriberWrapper}>
-      {/* Heading */}
       <div className={styles.subscriberHeading}>
         <h2 className={styles.subscriberTitle}>Never Miss An Update.</h2>
         <p className={styles.subscriberDescription}>
           Be a part of our community by subscribing to our newsletter.
         </p>
       </div>
-
-      {/* Form */}
       <form onSubmit={handleSubmit} className={styles.subscriberForm}>
         <div className={styles.inputWrapper}>
           <Label htmlFor="email" className="sr-only">
@@ -53,8 +50,6 @@ export default function Subscriber() {
           Subscribe Now
         </Button>
       </form>
-
-      {/* Blurred Background */}
       <div
         className={styles.blurredBackground}
         style={{ top: "50%", right: "-10%", transform: "translateY(-50%)" }}

@@ -8,7 +8,7 @@ type FetchOptions<B = unknown> = {
 const BASE_URL = process.env.APP_URL;
 
 export async function apiClient<T = unknown, B = unknown>(
-  path: string, // Only pass endpoint path
+  path: string, 
   { method = "GET", headers = {}, body, cache = "default" }: FetchOptions<B> = {}
 ): Promise<T> {
   const url = `${BASE_URL}${path}`;

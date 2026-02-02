@@ -18,8 +18,6 @@ export function ContactFormCard() {
 
       <CardContent className="pt-6">
         <form className="flex flex-col gap-7">
-
-          {/* Fullname */}
           <div className="flex flex-col gap-2">
             <Label htmlFor="fullname" className="text-lg font-medium">
               Fullname*
@@ -31,8 +29,6 @@ export function ContactFormCard() {
               className="text-base"
             />
           </div>
-
-          {/* Email */}
           <div className="flex flex-col gap-2">
             <Label htmlFor="email" className="text-lg font-medium">
               Email*
@@ -44,8 +40,6 @@ export function ContactFormCard() {
               className="text-base"
             />
           </div>
-
-          {/* Message */}
           <div className="flex flex-col gap-2">
             <Label htmlFor="message" className="text-lg font-medium">
               Your message
@@ -57,8 +51,6 @@ export function ContactFormCard() {
               className="text-base resize-none"
             />
           </div>
-
-          {/* Submit Button */}
           <Button
             type="submit"
             className="w-full h-12 text-lg bg-black text-white rounded-none"

@@ -33,8 +33,6 @@ export const EpisodeNotesSection = () => {
   return (
     <div className="space-y-8">
       <h2 className="text-2xl font-bold">Episode Notes</h2>
-
-      {/* Key Takeaways */}
       <div className="space-y-4">
         <h3 className="text-xl font-semibold">Key Takeaways</h3>
         <ul className="space-y-2">
@@ -46,8 +44,6 @@ export const EpisodeNotesSection = () => {
           ))}
         </ul>
       </div>
-
-      {/* Links & Resources */}
       <div className="space-y-4">
         <h3 className="text-xl font-semibold">Links & Resources</h3>
         <div className="space-y-2">
@@ -64,8 +60,6 @@ export const EpisodeNotesSection = () => {
           ))}
         </div>
       </div>
-
-      {/* Sponsors */}
       <div className="space-y-4">
         <h3 className="text-xl font-semibold">Sponsors</h3>
         <div className="space-y-2">
@@ -76,8 +70,6 @@ export const EpisodeNotesSection = () => {
           ))}
         </div>
       </div>
-
-      {/* Read Full Transcript */}
       <div>
         <Button variant="outline" className="w-full sm:w-auto">
           Read Full Transcript

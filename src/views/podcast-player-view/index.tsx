@@ -15,29 +15,21 @@ export const PodcastPlayerView = () => {
   return (
     <MaxWidthWrapper className="py-8">
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-8">
-        {/* Left Column - Main Content */}
         <div className="space-y-6">
-          {/* Back to Series */}
           <Button variant="ghost" size="sm" asChild className="gap-2 -ml-2">
             <Link href="/podcast">
               <ChevronLeft className="h-4 w-4" />
               Back to Series
             </Link>
           </Button>
-
-          {/* Series and Episode Header */}
           <div className="flex items-center gap-2 text-sm">
             <span className="text-primary font-medium">The Breakdown</span>
             <span className="text-muted-foreground">/</span>
             <span className="text-muted-foreground">Episode 342</span>
           </div>
-
-          {/* Episode Title */}
           <h1 className="text-3xl md:text-4xl font-bold leading-tight">
             Bitcoin ETF Approval: What It Means for Institutional Adoption
           </h1>
-
-          {/* Metadata Row */}
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
             <span>November 12, 2024</span>
             <span>•</span>
@@ -55,17 +47,11 @@ export const PodcastPlayerView = () => {
               </span>
             </div>
           </div>
-
-          {/* Share Button */}
           <Button variant="outline" className="gap-2">
             <Share2 className="h-4 w-4" />
             Share Episode
           </Button>
-
-          {/* Audio Player */}
           <AudioPlayer audioSrc="/assets/podcast.mp3" />
-
-          {/* About This Episode */}
           <div className="space-y-6 mt-8">
             <div className="space-y-4">
               <h2 className="text-2xl font-bold">About This Episode</h2>
@@ -95,8 +81,6 @@ export const PodcastPlayerView = () => {
                 </p>
               </div>
             </div>
-
-            {/* Topics Covered */}
             <div className="space-y-3">
               <h3 className="text-lg font-semibold">Topics Covered</h3>
               <div className="flex flex-wrap gap-2">
@@ -116,17 +100,13 @@ export const PodcastPlayerView = () => {
             </div>
           </div>
 
-          {/* Timestamps Section */}
           <TimestampsSection />
 
-          {/* Episode Notes Section */}
           <EpisodeNotesSection />
 
-          {/* Hosts & Guests Section */}
           <HostsGuestsSection />
         </div>
 
-        {/* Right Column - Sidebar Cards */}
         <div className="space-y-6">
           <NewsletterCard />
           <RatingCard />
@@ -134,7 +114,6 @@ export const PodcastPlayerView = () => {
         </div>
       </div>
 
-      {/* Full-width Footer Navigation */}
       <EpisodeNavigation />
     </MaxWidthWrapper>
   );

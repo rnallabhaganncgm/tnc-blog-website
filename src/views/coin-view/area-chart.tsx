@@ -57,17 +57,10 @@ export const ChartAreaGradient = () => {
                         cursor={false}
                         content={<ChartTooltipContent indicator="line" />}
                     />
-
-                    {/* 🔥 Your exact gradient in SVG form */}
                     <defs>
                         <linearGradient id="fillPrice" x1="0" y1="0" x2="0" y2="1">
-                            {/* Start strong but not solid */}
                             <stop offset="0%" stopColor="#E74C3C" stopOpacity="0.65" />
-
-                            {/* Mid fade */}
                             <stop offset="28.5%" stopColor="#E74C3C" stopOpacity="0.25" />
-
-                            {/* Fully transparent near bottom */}
                             <stop offset="100%" stopColor="#FFF" stopOpacity="0" />
                         </linearGradient>
                     </defs>

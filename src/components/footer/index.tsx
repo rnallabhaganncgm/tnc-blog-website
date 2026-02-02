@@ -13,13 +13,10 @@ import { FaTelegramPlane } from "react-icons/fa";
 const Footer = () => {
   return (
     <footer className="bg-[#14151e] text-[#ffffff] py-12 px-4 md:px-8 lg:px-16 relative">
-      {/* Logo and Social Media Section */}
       <div className="w-full mx-auto">
         <div className="flex flex-col space-y-12">
-          {/* Main Navigation Columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="flex flex-col space-y-8">
-              {/* Logo */}
               <div className="flex items-center">
                 <div className="w-full h-full relative mr-4">
                   <Image
@@ -31,8 +28,6 @@ const Footer = () => {
                   />
                 </div>
               </div>
-
-              {/* Social Media Icons */}
               <div className="flex space-x-4">
                 {[
                   { name: "Twitter", icon: <FaXTwitter /> },
@@ -54,8 +49,6 @@ const Footer = () => {
                 ))}
               </div>
             </div>
-
-            {/* Crypto News Column */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">Crypto News</h2>
               <ul className="space-y-2">
@@ -71,8 +64,6 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Quick Links Column */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">Quick Links</h2>
               <ul className="space-y-2">
@@ -95,8 +86,6 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Contact Us Column */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">Contact Us</h2>
               <div className="space-y-6">
@@ -130,10 +119,7 @@ const Footer = () => {
               </div>
             </div>
           </div>
-
-          {/* Additional Categories */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {/* Top Crypto Sectors */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">Top Crypto Sectors</h2>
               <div className="flex flex-wrap gap-2 ">
@@ -156,8 +142,6 @@ const Footer = () => {
                 ))}
               </div>
             </div>
-
-            {/* More */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">More</h2>
               <ul className="space-y-2 ">
@@ -190,8 +174,6 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Chain Data */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">Chain Data</h2>
               <ul className="space-y-2">
@@ -207,8 +189,6 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Reports */}
             <div className="space-y-4">
               <h2 className="text-xl font-semibold">Reports</h2>
               <ul className="space-y-2">
@@ -225,8 +205,6 @@ const Footer = () => {
               </ul>
             </div>
           </div>
-
-          {/* Disclaimer */}
           <div className="border-t border-[#282828] pt-6">
             <p className="text-xs text-[#FFFFFF99]">
               <span className="font-semibold text-white">Disclaimer:</span> By
@@ -245,8 +223,6 @@ const Footer = () => {
               the site.
             </p>
           </div>
-
-          {/* Copyright */}
           <div className="border-t border-[#282828] pt-6 flex flex-col md:flex-row justify-between">
             <p className="text-sm text-[#FFFFFF99]">
               © Copyright 2024 All rights Reserved | TheNewsCrypto

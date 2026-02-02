@@ -14,8 +14,6 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import API from "@/lib/axiosClient";
 
-// ================= TYPES =================
-
 interface Category {
   term_id: number;
   name: string;
@@ -30,7 +28,6 @@ interface MenuItem {
   static?: boolean;
 }
 
-// ================= COMPONENT =================
 
 const Navigation: React.FC = () => {
   const { data: categories = [] } = useQuery<Category[]>({
@@ -40,8 +37,6 @@ const Navigation: React.FC = () => {
       return response.data;
     },
   });
-
-  // ✅ useMemo owns the Set (no hook warnings)
   const menuItems: MenuItem[] = useMemo(() => {
     const usedCategoryNames = new Set<string>();
 
@@ -90,7 +85,7 @@ const Navigation: React.FC = () => {
       { title: "Editor’s Choice", href: "/category/editors-news" },
       { title: "Press Release", href: "/category/press-release" },
       { title: "Interview", href: "/category/interview" },
-      { title: "Learn", href: "/category/learn" },
+      { title: "Coins ", href: "/trending-coins" },
       {
         title: "Our Company",
         dropdown: [

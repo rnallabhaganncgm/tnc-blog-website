@@ -26,15 +26,11 @@ export default function PostHeader({
 }: PostHeaderProps) {
   return (
     <article className={styles.postHeaderWrapper}>
-      {/* Header */}
       <header className={styles.postHeaderTitleWrapper}>
         <h1 className={styles.postHeaderTitle}>{title}</h1>
         <p className={styles.postHeaderDescription}>{description}</p>
       </header>
-
-      {/* Author + Meta */}
       <div className={styles.postMetaWrapper}>
-        {/* Avatar */}
         <Avatar className={styles.postAvatar}>
           {author.avatarUrl ? (
             <AvatarImage src={author.avatarUrl} alt={author.name} />
@@ -44,8 +40,6 @@ export default function PostHeader({
             </AvatarFallback>
           )}
         </Avatar>
-
-        {/* Author Info + Timestamps */}
         <div className={styles.authorInfoWrapper}>
           <div className={styles.authorNameReadTime}>
             <span>By {author.name}</span>

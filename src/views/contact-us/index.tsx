@@ -15,8 +15,6 @@ export const ContactUs = () => {
         <p className="text-base text-muted-foreground mb-12 font-normal">
           We’re here to assist you with any questions or inquiries. Kindly refer to the appropriate contact information.
         </p>
-
-        {/* Mail Cards */}
         <div className="w-full flex flex-col gap-8 md:flex-row">
           <div className="flex-1 min-w-0">
             <MailCard
@@ -47,12 +45,9 @@ export const ContactUs = () => {
       <Separator className="w-full bg-[#00000029] my-15" />
 
       <MaxWidthWrapper>
-        {/* Contact Form */}
         <div className="flex justify-center">
           <ContactFormCard />
         </div>
-
-        {/* FAQ SECTION (RESPONSIVE FIX) */}
         <div
           className="
             w-full
@@ -64,7 +59,6 @@ export const ContactUs = () => {
             gap-10
           "
         >
-          {/* Left Text */}
           <div
             className="
               space-y-3
@@ -82,8 +76,6 @@ export const ContactUs = () => {
               Find quick answers to the most common questions about our services, features, and support.
             </p>
           </div>
-
-          {/* FAQ Accordion */}
           <div className="w-full flex justify-center lg:justify-end">
             <FaqAccordion />
           </div>

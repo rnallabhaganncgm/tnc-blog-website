@@ -35,12 +35,7 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 export default function ApplyForm({ roleTitle }: ApplyFormProps) {
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    formState: { errors },
-  } = useForm<FormData>({
+  const { register, handleSubmit, setValue } = useForm<FormData>({
     resolver: zodResolver(formSchema),
   });
 
@@ -59,11 +54,10 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
   }
 
   return (
-    <div className="bg-white w-full max-w-xl mx-auto p-6">
+    <div className="bg-white dark:bg-[#0e0e10] w-full max-w-xl mx-auto p-6">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-        {/* Header */}
         <div className="relative">
-          <h2 className="text-lg font-medium">
+          <h2 className="text-lg font-medium text-gray-900 dark:text-white">
             Apply for {roleTitle ?? "this role"}
           </h2>
 
@@ -72,7 +66,7 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
           <DialogClose asChild>
             <button
               type="button"
-              className="absolute top-0 right-0 text-slate-400 hover:text-slate-700"
+              className="absolute top-0 right-0 text-slate-400 hover:text-slate-700 dark:hover:text-gray-300"
               aria-label="Close"
             >
               <X size={28} />
@@ -80,32 +74,39 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
           </DialogClose>
         </div>
 
-        {/* Fullname */}
         <div>
-          <Label className="text-sm">Fullname*</Label>
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            Fullname*
+          </Label>
           <Input
             placeholder="e.g., Meenalakshmi G"
-            className="mt-2 h-11 rounded-md"
+            className="mt-2 h-11 rounded-md bg-white dark:bg-gray-900"
             {...register("fullname")}
           />
         </div>
 
-        {/* Email */}
         <div>
-          <Label className="text-sm">Email*</Label>
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            Email*
+          </Label>
           <Input
             type="email"
             placeholder="e.g., meenalakshmi@email.com"
-            className="mt-2 h-11 rounded-md"
+            className="mt-2 h-11 rounded-md bg-white dark:bg-gray-900"
             {...register("email")}
           />
         </div>
 
-        {/* CTC */}
         <div>
-          <Label className="text-sm">Annual CTC (Current)*</Label>
-          <Select onValueChange={(v) => setValue("ctc", v, { shouldValidate: true })}>
-            <SelectTrigger className="mt-2 h-11 rounded-md">
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            Annual CTC (Current)*
+          </Label>
+          <Select
+            onValueChange={(v) =>
+              setValue("ctc", v, { shouldValidate: true })
+            }
+          >
+            <SelectTrigger className="mt-2 h-11 rounded-md bg-white dark:bg-gray-900">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -117,11 +118,16 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
           </Select>
         </div>
 
-        {/* Notice */}
         <div>
-          <Label className="text-sm">Notice Period (in days)</Label>
-          <Select onValueChange={(v) => setValue("notice", v, { shouldValidate: true })}>
-            <SelectTrigger className="mt-2 h-11 rounded-md">
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            Notice Period (in days)
+          </Label>
+          <Select
+            onValueChange={(v) =>
+              setValue("notice", v, { shouldValidate: true })
+            }
+          >
+            <SelectTrigger className="mt-2 h-11 rounded-md bg-white dark:bg-gray-900">
               <SelectValue placeholder="Select" />
             </SelectTrigger>
             <SelectContent>
@@ -133,31 +139,34 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
           </Select>
         </div>
 
-        {/* LinkedIn */}
         <div>
-          <Label className="text-sm">LinkedIn ID</Label>
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            LinkedIn ID
+          </Label>
           <Input
             placeholder="@meenalax"
-            className="mt-2 h-11 rounded-md"
+            className="mt-2 h-11 rounded-md bg-white dark:bg-gray-900"
             {...register("linkedin")}
           />
         </div>
 
-        {/* Telegram */}
         <div>
-          <Label className="text-sm">Telegram ID</Label>
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            Telegram ID
+          </Label>
           <Input
             placeholder="www.linkedin.com/in/meenal8/"
-            className="mt-2 h-11 rounded-md"
+            className="mt-2 h-11 rounded-md bg-white dark:bg-gray-900"
             {...register("telegram")}
           />
         </div>
 
-        {/* Resume */}
         <div>
-          <Label className="text-sm">Upload Resume*</Label>
+          <Label className="text-sm text-gray-700 dark:text-gray-300">
+            Upload Resume*
+          </Label>
 
-          <label className="mt-2 flex flex-col items-center justify-center gap-2 cursor-pointer rounded-md border border-[#cdeeee] bg-[#e9fffb] p-6 text-center">
+          <label className="mt-2 flex flex-col items-center justify-center gap-2 cursor-pointer rounded-md border border-[#cdeeee] dark:border-gray-700 bg-[#e9fffb] dark:bg-gray-800 p-6 text-center">
             <input
               type="file"
               className="hidden"
@@ -167,7 +176,7 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
 
             <Upload className="h-10 w-10 text-[#8ccfc8]" />
 
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-slate-600 dark:text-gray-400">
               Drag & drop or click to upload
             </p>
             <p className="text-xs text-slate-400">
@@ -175,12 +184,13 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
             </p>
 
             {fileName && (
-              <p className="mt-2 text-sm text-slate-700">{fileName}</p>
+              <p className="mt-2 text-sm text-slate-700 dark:text-gray-300">
+                {fileName}
+              </p>
             )}
           </label>
         </div>
 
-        {/* Submit */}
         <Button
           type="submit"
           className="w-full h-14 bg-black text-white rounded-none text-base font-medium"
@@ -191,4 +201,3 @@ export default function ApplyForm({ roleTitle }: ApplyFormProps) {
     </div>
   );
 }
-  

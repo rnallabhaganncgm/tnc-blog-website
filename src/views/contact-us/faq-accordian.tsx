@@ -109,8 +109,6 @@ export function FaqAccordion() {
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-
-        {/* Footer CTA */}
         <div
           className="
             flex

@@ -121,8 +121,6 @@ export const AudioPlayer = ({ audioSrc = "" }: AudioPlayerProps) => {
   return (
     <div className="w-full bg-secondary/30 rounded-lg p-6 md:p-8 space-y-6">
       <audio ref={audioRef} src={audioSrc} />
-
-      {/* Progress Bar */}
       <div className="space-y-2">
         <Slider
           value={[currentTime]}
@@ -136,8 +134,6 @@ export const AudioPlayer = ({ audioSrc = "" }: AudioPlayerProps) => {
           <span>{formatTime(duration)}</span>
         </div>
       </div>
-
-      {/* Main Controls */}
       <div className="flex items-center justify-center gap-4">
         <Button
           variant="ghost"
@@ -169,10 +165,7 @@ export const AudioPlayer = ({ audioSrc = "" }: AudioPlayerProps) => {
           <SkipForward className="h-5 w-5" />
         </Button>
       </div>
-
-      {/* Bottom Controls */}
       <div className="flex items-center justify-between gap-4">
-        {/* Playback Speed */}
         <Button
           variant="ghost"
           size="sm"
@@ -181,8 +174,6 @@ export const AudioPlayer = ({ audioSrc = "" }: AudioPlayerProps) => {
         >
           {playbackRate}x
         </Button>
-
-        {/* Volume Control */}
         <div className="flex items-center gap-3 flex-1 max-w-xs">
           <Volume2 className="h-4 w-4 text-muted-foreground" />
           <Slider
@@ -193,8 +184,6 @@ export const AudioPlayer = ({ audioSrc = "" }: AudioPlayerProps) => {
             className="flex-1"
           />
         </div>
-
-        {/* Share and Download */}
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" className="h-9 w-9">
             <Share2 className="h-4 w-4" />

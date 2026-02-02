@@ -38,9 +38,7 @@ export const PriceGraph = () => {
 
     return (
         <div className="w-full bg-card border border-border rounded-xl p-4 shadow-sm mt-6 pl-6">
-            {/* Header Controls */}
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-                {/* Time Range Selector */}
                 <div className="flex items-center gap-1 bg-muted/50 p-1 rounded-lg">
                     {timeRanges.map((range) => (
                         <button
@@ -55,8 +53,6 @@ export const PriceGraph = () => {
                         </button>
                     ))}
                 </div>
-
-                {/* Chart Type Toggles */}
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => setChartType("area")}
@@ -78,8 +74,6 @@ export const PriceGraph = () => {
                     </button>
                 </div>
             </div>
-
-            {/* Chart Area */}
             <div className="h-[400px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                     {chartType === "area" ? (

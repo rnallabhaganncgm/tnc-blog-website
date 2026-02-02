@@ -45,8 +45,6 @@ const EventHighlightsGrid = ({
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-        
-        {/* Speakers */}
         <Card className="rounded-2xl bg-[linear-gradient(135deg,#EFF6FF_0%,#FAF5FF_100%)] dark:bg-[linear-gradient(135deg,#14191f_0%,#0d0b0f_100%)]">
           <CardContent className="p-6 space-y-3">
             <Mic className="h-6 w-6 text-primary" />
@@ -56,8 +54,6 @@ const EventHighlightsGrid = ({
             </p>
           </CardContent>
         </Card>
-
-        {/* Workshops */}
         <Card className="rounded-2xl bg-[linear-gradient(135deg,#EFF6FF_0%,#FAF5FF_100%)] dark:bg-[linear-gradient(135deg,#14191f_0%,#0d0b0f_100%)]">
           <CardContent className="p-6 space-y-3">
             <Award className="h-6 w-6 text-primary" />
@@ -67,8 +63,6 @@ const EventHighlightsGrid = ({
             </p>
           </CardContent>
         </Card>
-
-        {/* Attendees */}
         <Card className="rounded-2xl bg-[linear-gradient(135deg,#EFF6FF_0%,#FAF5FF_100%)] dark:bg-[linear-gradient(135deg,#14191f_0%,#0d0b0f_100%)]">
           <CardContent className="p-6 space-y-3">
             <Users className="h-6 w-6 text-primary" />
@@ -78,8 +72,6 @@ const EventHighlightsGrid = ({
             </p>
           </CardContent>
         </Card>
-
-        {/* Included */}
         <Card className="rounded-2xl bg-[linear-gradient(135deg,#EFF6FF_0%,#FAF5FF_100%)] dark:bg-[linear-gradient(135deg,#14191f_0%,#0d0b0f_100%)]">
           <CardContent className="p-6 space-y-3">
             <Handshake className="h-6 w-6 text-primary" />
@@ -89,8 +81,6 @@ const EventHighlightsGrid = ({
             </p>
           </CardContent>
         </Card>
-
-        {/* Available */}
         <Card className="rounded-2xl bg-[linear-gradient(135deg,#EFF6FF_0%,#FAF5FF_100%)] dark:bg-[linear-gradient(135deg,#14191f_0%,#0d0b0f_100%)]">
           <CardContent className="p-6 space-y-3">
             <Box className="h-6 w-6 text-primary" />
@@ -100,8 +90,6 @@ const EventHighlightsGrid = ({
             </p>
           </CardContent>
         </Card>
-
-        {/* Offered */}
         <Card className="rounded-2xl bg-[linear-gradient(135deg,#EFF6FF_0%,#FAF5FF_100%)] dark:bg-[linear-gradient(135deg,#14191f_0%,#0d0b0f_100%)]">
           <CardContent className="p-6 space-y-3">
             <GraduationCap className="h-6 w-6 text-primary" />

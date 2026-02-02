@@ -16,11 +16,9 @@ const timestamps: Timestamp[] = [
 
 export const TimestampsSection = () => {
   const handleTimestampClick = (time: string) => {
-    // Convert timestamp to seconds and seek audio
     const [minutes, seconds] = time.split(":").map(Number);
     const totalSeconds = minutes * 60 + seconds;
     console.log("Seeking to:", totalSeconds);
-    // You can emit an event or use a context to control the audio player
   };
 
   return (

@@ -10,13 +10,8 @@ import { Button } from "@/components/ui/button";
 import EventCard from "./event-card";
 import { FiSearch } from "react-icons/fi";
 import { HiOutlineViewGrid, HiOutlineViewList } from "react-icons/hi";
-
 import RelatedNews from "./related-news";
 import FrequentlyAsked from "./Frequently-asked";
-
-/* =========================
-   SELECT OPTIONS
-========================= */
 
 const categoryOptions = [
   { label: "Ethereum", value: "eth" },
@@ -41,10 +36,6 @@ const dateOptions = [
   { label: "Next Month", value: "next" },
 ];
 
-/* =========================
-   POPULAR FILTERS
-========================= */
-
 const popularFilters = [
   { label: "Ethereum", value: "eth", target: "category" },
   { label: "Next Month", value: "next", target: "date" },
@@ -52,10 +43,6 @@ const popularFilters = [
 ] as const;
 
 type PopularFilter = (typeof popularFilters)[number];
-
-/* =========================
-   EVENTS DATA
-========================= */
 
 const events = [
   {
@@ -102,9 +89,6 @@ const events = [
   },
 ];
 
-/* =========================
-   COMPONENT
-========================= */
 
 export const CryptoEventsView = () => {
   const [category, setCategory] = useState("");
@@ -131,7 +115,6 @@ export const CryptoEventsView = () => {
 
   return (
     <MaxWidthWrapper className="my-10 px-4 lg:px-0">
-      {/* HEADER */}
       <div className="flex flex-col lg:flex-row justify-between gap-6">
         <div className="max-w-lg">
           <h1 className="text-[1.75rem] font-medium mb-2">Crypto Events</h1>
@@ -161,8 +144,6 @@ export const CryptoEventsView = () => {
           className="w-full max-w-sm mx-auto lg:mx-0"
         />
       </div>
-
-      {/* SEARCH */}
       <div className="flex flex-col sm:flex-row justify-between mt-12 gap-4">
         <h2 className="text-xl font-semibold">Explore Upcoming Events</h2>
 
@@ -176,16 +157,12 @@ export const CryptoEventsView = () => {
           />
         </div>
       </div>
-
-      {/* FILTERS */}
       <div className="flex flex-wrap gap-4 mt-6">
         <EventFilterSelector value={category} onChange={setCategory} options={categoryOptions} placeholder="Category" />
         <EventFilterSelector value={eventType} onChange={setEventType} options={eventTypeOptions} placeholder="Event Type" />
         <EventFilterSelector value={city} onChange={setCity} options={cityOptions} placeholder="Location" />
         <EventFilterSelector value={date} onChange={setDate} options={dateOptions} placeholder="Date" />
       </div>
-
-      {/* POPULAR + VIEW */}
       <div className="flex flex-col sm:flex-row justify-between mt-8 mb-6 gap-6">
         <div>
           <h3 className="text-sm font-semibold mb-3">Popular Filters</h3>
@@ -219,10 +196,8 @@ export const CryptoEventsView = () => {
           </button>
         </div>
       </div>
-
-      {/* EVENTS */}
       {viewType === "grid" ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {events.map((event, index) => (
             <EventCard
               key={index}
@@ -238,7 +213,7 @@ export const CryptoEventsView = () => {
       ) : (
         <div className="border rounded-xl overflow-x-auto">
           <div className="min-w-[600px]">
-            <div className="grid grid-cols-[1fr_200px_200px] bg-[#D9FFFF] px-6 py-4 text-sm font-medium">
+            <div className="grid grid-cols-[1fr_200px_200px] bg-[#D9FFFF] dark:bg-gray-900 px-6 py-4 text-sm font-medium">
               <span>Event / Location</span>
               <span>Event Type</span>
               <span>Date</span>
@@ -258,7 +233,6 @@ export const CryptoEventsView = () => {
           </div>
         </div>
       )}
-
       <div className="mt-20">
         <RelatedNews />
       </div>

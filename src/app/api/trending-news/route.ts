@@ -4,7 +4,6 @@ import { RowDataPacket } from "mysql2";
 
 export async function GET() {
   try {
-    // Fetch the latest 6 posts as "trending"
     const [rows] = await db.query<RowDataPacket[]>(
       `
       SELECT

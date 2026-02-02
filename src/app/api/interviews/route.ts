@@ -4,7 +4,6 @@ import { RowDataPacket } from "mysql2";
 
 export async function GET() {
   try {
-    // Fetch latest 5 interviews from WordPress posts or a custom table
     const [rows] = await db.query<RowDataPacket[]>(
       `
       SELECT

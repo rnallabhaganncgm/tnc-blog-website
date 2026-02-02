@@ -17,12 +17,8 @@ interface TeamMemberCardProps {
 export const TeamMemberCard = ({ name, role, imageSrc, socials }: TeamMemberCardProps) => {
     return (
         <div className="flex flex-col items-center group">
-            {/* Image Container with Custom Background */}
             <div className="relative w-full max-w-xs mb-6 pt-12">
-                {/* Black Background Shape */}
                 <div className="absolute bottom-0 left-0 w-full h-3/4 bg-[#1A1A1A] rounded-[2.5rem] z-0 transition-transform duration-300 group-hover:scale-[1.02]"></div>
-
-                {/* Person Image */}
                 <div className="relative z-10 flex justify-center px-4">
                     <Image
                         src={imageSrc}
@@ -33,13 +29,9 @@ export const TeamMemberCard = ({ name, role, imageSrc, socials }: TeamMemberCard
                     />
                 </div>
             </div>
-
-            {/* Info Section */}
             <div className="text-center space-y-2">
                 <h3 className="text-xl font-bold text-foreground">{name}</h3>
                 <p className="text-base text-secondary-text font-normal">{role}</p>
-
-                {/* Social Icons */}
                 <div className="flex items-center justify-center gap-6 mt-4 pt-2">
                     {socials?.twitter && (
                         <Link href={socials.twitter} className="text-foreground hover:text-primary transition-colors">

@@ -5,7 +5,7 @@ import { PodcastCarousel } from "./podcast-carousel";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PodcastSeriesCard } from "./podcast-series-card";
-import NeverMiss from "./never-miss"; // ✅ ADDED
+import NeverMiss from "./never-miss";
 
 const FEATURED_PODCASTS = [
   {
@@ -158,7 +158,6 @@ export const PodcastView = () => {
   return (
     <>
       <MaxWidthWrapper className="py-10">
-        {/* HEADER */}
         <div className="mb-8">
           <h1 className="text-foreground text-2xl font-medium mb-4">
             Podcast
@@ -170,8 +169,7 @@ export const PodcastView = () => {
           </p>
 
           <PodcastCarousel podcasts={FEATURED_PODCASTS} />
-
-          {/* SEARCH */}
+          
           <div className="mt-8 relative w-full">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none">
               <Search className="h-5 w-5" />
@@ -183,7 +181,6 @@ export const PodcastView = () => {
             />
           </div>
 
-          {/* TABS */}
           <Tabs defaultValue="all" className="w-full mt-8">
             <TabsList className="w-full h-auto p-2 border bg-muted/50 rounded-2xl justify-start overflow-x-auto">
               {[
@@ -208,14 +205,12 @@ export const PodcastView = () => {
           </Tabs>
         </div>
 
-        {/* PODCAST CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {MOCK_PODCASTS.map((podcast) => (
             <PodcastCard key={podcast.id} {...podcast} />
           ))}
         </div>
 
-        {/* SERIES */}
         <div className="mt-8 w-full flex justify-between items-center">
           <h2 className="text-[2rem]">All Series</h2>
           <span className="text-sm text-secondary-text">6 shows</span>
@@ -228,7 +223,6 @@ export const PodcastView = () => {
         </div>
       </MaxWidthWrapper>
 
-      {/* ✅ NEVER MISS — FULL WIDTH */}
       <NeverMiss />
     </>
   );

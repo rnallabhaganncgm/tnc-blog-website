@@ -17,7 +17,6 @@ export default function AuthorBio({ author }: { author: Author }) {
     <section className={styles.authorBioSection}>
       <div className={styles.authorBioWrapper}>
         <div className={styles.authorBioFlex}>
-          {/* Avatar */}
           <div className={styles.authorAvatarWrapper}>
             <Avatar className={styles.authorAvatar}>
               {author.image ? (
@@ -29,8 +28,6 @@ export default function AuthorBio({ author }: { author: Author }) {
               )}
             </Avatar>
           </div>
-
-          {/* Text content */}
           <div className={styles.authorText}>
             <div className={styles.authorNameRow}>
               <h1 className={styles.authorName}>{author.name}</h1>

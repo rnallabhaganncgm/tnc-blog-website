@@ -7,7 +7,6 @@ export const CoinInfo = () => {
 
   return (
     <div className="flex flex-col gap-8">
-      {/* About */}
       <section>
         <h3 className="text-2xl font-bold text-[#1A1E29] dark:text-white mb-4">
           About Ethereum
@@ -25,8 +24,6 @@ export const CoinInfo = () => {
           120.7M tokens.
         </p>
       </section>
-
-      {/* What is Ethereum */}
       <section>
         <h3 className="text-2xl font-bold text-[#1A1E29] dark:text-white mb-4">
           What is Ethereum
@@ -65,8 +62,6 @@ export const CoinInfo = () => {
           traceability of funds, while user identities remain pseudonymous unless
           linked to real-world information.
         </p>
-
-        {/* Advantages */}
         <h3 className="text-2xl font-bold text-[#1A1E29] dark:text-white mb-4 mt-8">
           Advantages
         </h3>
@@ -87,8 +82,6 @@ export const CoinInfo = () => {
           and legal status. There are also risks from smart contract
           vulnerabilities and market fluctuations.
         </p>
-
-        {/* Expanded Content */}
         {isExpanded && (
           <>
             <h3 className="text-2xl font-bold text-[#1A1E29] dark:text-white mb-4 mt-8">
@@ -133,8 +126,6 @@ export const CoinInfo = () => {
             </p>
           </>
         )}
-
-        {/* Toggle */}
         <div className="flex justify-center mt-4">
           <button
             onClick={() => setIsExpanded((v) => !v)}

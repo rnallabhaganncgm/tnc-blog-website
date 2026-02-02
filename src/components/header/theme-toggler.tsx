@@ -35,7 +35,6 @@ export const ThemeToggler = () => {
           checked ? 'w-20 grid-cols-[0.5fr_1.5fr]' : 'w-24 grid-cols-[0.5fr_1.5fr]'
         )}
       >
-        {/* Switch core */}
         <Switch
           checked={checked}
           onCheckedChange={handleToggle}
@@ -51,7 +50,6 @@ export const ThemeToggler = () => {
           aria-label='Switch with icon indicators'
         />
 
-        {/* Sun icon / Dark text */}
         <span
           className='peer-data-[state=checked]:text-muted-foreground/70 pointer-events-none relative ml-3 flex min-w-10 items-center text-center transition-all duration-300'
         >
@@ -64,7 +62,6 @@ export const ThemeToggler = () => {
           )}
         </span>
 
-        {/* Moon icon / Light text */}
         <span
           className={clsx(
             'peer-data-[state=unchecked]:text-muted-foreground/70 pointer-events-none relative flex min-w-10 items-center text-center transition-all duration-300',

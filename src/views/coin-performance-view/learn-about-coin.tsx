@@ -52,7 +52,6 @@ const articles: Article[] = [
     }
 ];
 
-// ... imports ...
 
 export const LearnAboutCoin = ({ coinName = "BITCOIN" }: { coinName?: string }) => {
     return (

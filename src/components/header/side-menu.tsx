@@ -30,7 +30,6 @@ import {
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
-// ✅ Type definitions
 interface Category {
   term_id: number;
   name: string;
@@ -46,7 +45,6 @@ interface MenuItem {
 }
 
 const SideMenu: React.FC = () => {
-  // 🔥 Fetch categories
   const { data: categories = [] } = useQuery<Category[]>({
     queryKey: ["categories"],
     queryFn: async () => {
@@ -72,7 +70,6 @@ const SideMenu: React.FC = () => {
     return matched;
   };
 
-  // 🧭 Menu items
   const menuItems: MenuItem[] = [
     {
       title: "News",
@@ -133,7 +130,7 @@ const SideMenu: React.FC = () => {
         side="left"
         className="w-80 sm:w-96 bg-background text-foreground flex flex-col px-6"
       >
-        {/* ---- Header ---- */}
+      
         <SheetHeader className="flex flex-row items-center justify-between border-b border-border pb-3">
           <SheetTitle>
             <Link href="/" className="flex items-center gap-2">
@@ -148,7 +145,6 @@ const SideMenu: React.FC = () => {
           </SheetTitle>
         </SheetHeader>
 
-        {/* ---- Menu Body ---- */}
         <div className="flex-1 overflow-y-auto mt-5 space-y-3">
           {menuItems.map((item, index) => (
             <div key={`${item.title}-${index}`}>
@@ -187,10 +183,8 @@ const SideMenu: React.FC = () => {
           ))}
         </div>
 
-        {/* ---- Separator ---- */}
         <Separator className="my-5 h-[1px] w-full bg-border opacity-70" />
 
-        {/* ---- Social Links ---- */}
         <div className="flex justify-center items-center flex-wrap gap-4 mb-4">
           {socials.map((social) => (
             <Link
@@ -205,10 +199,8 @@ const SideMenu: React.FC = () => {
           ))}
         </div>
 
-        {/* ---- Separator ---- */}
         <Separator className="my-5 h-[1px] w-full bg-border opacity-70" />
 
-        {/* ---- Subscribe ---- */}
         <div className="space-y-3 mb-6 text-center">
           <h1 className="text-sm text-secondary-text leading-snug">
             Join our community — get news & insights weekly.

@@ -31,8 +31,6 @@ export default function AuthorPostCard({
 }: Props) {
     return (
         <Card className="rounded-xl overflow-hidden p-0 border gap-0">
-
-            {/* IMAGE */}
             <CardHeader className="p-[0.88rem] gap-0">
                 <div className="relative h-48 w-full">
                     <Image
@@ -43,8 +41,6 @@ export default function AuthorPostCard({
                     />
                 </div>
             </CardHeader>
-
-            {/* TITLE + DESCRIPTION */}
             <CardContent className="px-4 pt-2 pb-0 gap-0 mb-5">
                 <Link
                     href={slug}
@@ -55,8 +51,6 @@ export default function AuthorPostCard({
 
 
             </CardContent>
-
-            {/* FOOTER */}
             <CardFooter className="px-4 pb-4 gap-0 flex flex-col space-y-5">
                 <div className="flex flex-wrap items-center justify-between w-full text-xs text-muted-foreground">
                     <div className="flex items-center gap-1">

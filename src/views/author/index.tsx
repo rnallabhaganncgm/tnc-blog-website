@@ -56,8 +56,6 @@ export const AuthorView = () => {
                     </h1>
                     <Separator className='w-full bg-muted-foreground' />
                 </div>
-
-                {/* GRID SECTION */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-15">
                     {allCards.map((card, idx) => (
                         <PostCard

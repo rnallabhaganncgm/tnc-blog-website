@@ -21,8 +21,8 @@ const PartnersLogo = () => {
           key={index}
           className="
             flex items-center justify-center
-            border border-gray-200
-            bg-white
+            border border-gray-200 dark:border-gray-700
+            bg-white dark:bg-[#0e0e10]
             rounded-sm
             h-[140px]
             transition hover:shadow-sm

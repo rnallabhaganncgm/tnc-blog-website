@@ -2,17 +2,12 @@
 
 export default function Disclosure() {
   return (
-    <section className="w-full bg-white py-20">
+    <section className="w-full bg-white dark:bg-[#0e0e10] py-20">
       <div className="max-w-7xl mx-auto px-6">
-        {/* Title */}
-        <h2 className="text-lg font-semibold text-black mb-8">
+        <h2 className="text-lg font-semibold text-black dark:text-white mb-8">
           Disclosure
         </h2>
-
-        {/* Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 text-sm text-[#6B6B6B] leading-relaxed">
-          
-          {/* Left column */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 text-sm text-[#6B6B6B] dark:text-gray-400 leading-relaxed">
           <div className="space-y-6">
             <p>
               TheNewsCrypto Media Pvt. Ltd. (“TheNewsCrypto”) is not the issuer or
@@ -51,11 +46,9 @@ export default function Disclosure() {
               for investors or any third party.
             </p>
           </div>
-
-          {/* Right column */}
           <div className="space-y-6">
             <p>
-              <span className="font-medium text-black">
+              <span className="font-medium text-black dark:text-white">
                 Disclaimer of Warranties and Liabilities
               </span>
               <br />

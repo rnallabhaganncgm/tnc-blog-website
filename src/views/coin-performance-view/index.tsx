@@ -24,20 +24,14 @@ export const CoinPerformanceView = () => {
     return (
         <MaxWidthWrapper className="my-10">
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-
-                {/* LEFT SIDE — PRICE + GRAPH */}
                 <div className="lg:col-span-3">
                     <div className="flex flex-col mb-4">
-
-                        {/* TITLE */}
                         <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-1">
                             Ethereum{" "}
                             <span className="text-sm font-medium text-muted-foreground">
                                 (ETH) USD Price
                             </span>
                         </h2>
-
-                        {/* PRICE ROW */}
                         <div className="flex flex-wrap items-baseline gap-4">
                             <h1 className="text-6xl font-semibold text-foreground tracking-tight">
                                 $3,170.072
@@ -49,18 +43,12 @@ export const CoinPerformanceView = () => {
                                 <span className="font-normal">(+$2,400)</span>
                             </div>
                         </div>
-
-                        {/* TIMESTAMP */}
                         <p className="text-sm text-gray-500 font-medium mt-1">
                             Last updated: 2:00 PM IST
                         </p>
                     </div>
-
-                    {/* GRAPH */}
                     <PriceGraph />
                 </div>
-
-                {/* RIGHT SIDE — MARKET STATS */}
                 <div className="lg:col-span-1 lg:sticky lg:top-0 h-fit flex flex-col gap-6">
                     <MarketStats />
                 </div>
